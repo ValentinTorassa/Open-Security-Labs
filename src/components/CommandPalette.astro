@@ -12,18 +12,15 @@
   aria-modal="true"
   aria-label="Buscar en el sitio"
 >
-  <div
-    data-cmdk-backdrop
-    class="bg-base-950/70 absolute inset-0 backdrop-blur-sm"
-  >
+  <div data-cmdk-backdrop class="bg-base-950 absolute inset-0 backdrop-blur-sm">
   </div>
   <div
-    class="border-base-700 bg-base-900 relative w-full max-w-xl overflow-hidden rounded-xl border"
+    class="border-base-700 bg-base-900 relative w-full max-w-xl overflow-hidden rounded-lg border"
     style="max-height: calc(var(--cmdk-height, 100dvh) - 2rem);"
   >
-    <div class="border-base-800 flex items-center gap-2 border-b px-4">
+    <div class="border-base-700 flex items-center gap-2 border-b px-4">
       <svg
-        class="text-term-green h-4 w-4 shrink-0"
+        class="text-base-400 h-4 w-4 shrink-0"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -68,7 +65,7 @@
       Sin resultados.
     </p>
     <div
-      class="border-base-800 text-base-500 hidden items-center gap-3 border-t px-4 py-2 font-mono text-[0.65rem] sm:flex"
+      class="border-base-700 text-base-500 hidden items-center gap-3 border-t px-4 py-2 font-mono text-[0.65rem] sm:flex"
     >
       <span><kbd class="text-base-300">↑↓</kbd> navegar</span>
       <span><kbd class="text-base-300">↵</kbd> abrir</span>
@@ -195,7 +192,7 @@
         // aportados por PR, no pueden inyectar HTML.
         const kindEl = document.createElement("span");
         kindEl.className =
-          "shrink-0 rounded border border-base-700 bg-base-800/60 px-1.5 py-0.5 font-mono text-[0.6rem] text-base-400";
+          "shrink-0 rounded border border-base-700 bg-base-800 px-1.5 py-0.5 font-mono text-[0.6rem] text-base-400";
         kindEl.textContent = it.kind;
         const bodyEl = document.createElement("span");
         bodyEl.className = "min-w-0 flex-1";

@@ -46,19 +46,17 @@ const labsJsonLd = {
 >
   <section class="py-12">
     <p class="rule-label">Catálogo</p>
-    <h1 class="text-base-50 mt-3 text-3xl font-bold sm:text-4xl">
-      Todos los labs
-    </h1>
+    <h1 class="text-base-50 mt-3 text-3xl sm:text-4xl">Todos los labs</h1>
     <p class="text-base-300 mt-4 max-w-2xl text-lg leading-relaxed">
       Cada lab es autocontenido: lo corrés en local, completás el reto y lo
       practicás en tu propia máquina. Aprendizaje libre y open source.
     </p>
 
     <div class="text-base-400 mt-6 flex flex-wrap gap-4 font-mono text-xs">
-      <span><span class="text-term-green">{labs.length}</span> labs</span>
-      <span><span class="text-term-green">{paths.length}</span> rutas</span>
+      <span><span class="text-base-50">{labs.length}</span> labs</span>
+      <span><span class="text-base-50">{paths.length}</span> rutas</span>
       <span
-        ><span class="text-term-green">{totalPractice.split(" ")[0]}</span>
+        ><span class="text-base-50">{totalPractice.split(" ")[0]}</span>
         {totalPractice.split(" ").slice(1).join(" ")}</span
       >
       <span data-progress class="hidden"
@@ -67,13 +65,9 @@ const labsJsonLd = {
     </div>
 
     <!-- Banner "seguí con": próximo lab pendiente según tu progreso. -->
-    <a
-      data-resume
-      href="#"
-      class="card mt-8 hidden items-center gap-4 p-4 hover:-translate-y-0.5"
-    >
+    <a data-resume href="#" class="card mt-8 hidden items-center gap-4 p-4">
       <span
-        class="bg-term-green/10 text-term-green grid h-10 w-10 shrink-0 place-items-center rounded-full font-mono"
+        class="border-base-700 text-base-50 grid h-10 w-10 shrink-0 place-items-center rounded-full border font-mono"
         aria-hidden="true">→</span
       >
       <span class="min-w-0 flex-1">
@@ -82,9 +76,8 @@ const labsJsonLd = {
           class="text-base-50 block truncate text-sm font-semibold"
           data-resume-title></span>
       </span>
-      <span
-        class="text-term-green shrink-0 font-mono text-sm"
-        aria-hidden="true">abrir →</span
+      <span class="text-base-50 shrink-0 text-sm font-medium" aria-hidden="true"
+        >Abrir →</span
       >
     </a>
 
@@ -109,9 +102,9 @@ const labsJsonLd = {
           id="lab-search"
           type="search"
           inputmode="search"
-          placeholder="buscar por título, ruta o tag…"
+          placeholder="Buscar por título, ruta o tag…"
           data-lab-search
-          class="border-base-700 bg-base-850/60 text-base-100 placeholder:text-base-500 focus:border-term-green w-full rounded-lg border py-2.5 pr-3 pl-8 font-mono text-sm outline-none"
+          class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full rounded-md border py-2.5 pr-3 pl-9 text-sm outline-none"
         />
       </div>
     </div>
@@ -233,7 +226,7 @@ const labsJsonLd = {
     document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
   );
 
-  const ON = ["border-term-green", "text-term-green"];
+  const ON = ["border-base-50", "text-base-50"];
   const OFF = ["border-base-700", "text-base-400"];
 
   const filters = { path: "", level: "", state: "" };

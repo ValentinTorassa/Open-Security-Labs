@@ -17,13 +17,9 @@ const flagHash = flag
   : undefined;
 ---
 
-<section
-  class="border-term-amber/30 bg-term-amber/5 my-8 rounded-xl border p-5"
->
-  <h3
-    class="text-term-amber flex items-center gap-2 font-mono text-sm font-semibold"
-  >
-    <span aria-hidden="true">⚑</span>
+<section class="border-base-700 bg-base-900 my-8 rounded-lg border p-5">
+  <h3 class="text-base-50 flex items-center gap-2 text-sm">
+    <span class="text-term-amber" aria-hidden="true">⚑</span>
     {title}
   </h3>
   <div class="text-base-100 mt-3 text-sm leading-relaxed">
@@ -41,13 +37,10 @@ const flagHash = flag
           <input
             type="text"
             placeholder="Ingresá la flag..."
-            class="border-base-700 bg-base-900 text-base-100 focus:border-term-amber w-full rounded-md border px-3 py-2 font-mono text-sm transition-colors outline-none"
+            class="border-base-700 bg-base-950 text-base-100 focus:border-base-400 w-full rounded-md border px-3 py-2 font-mono text-sm transition-colors outline-none"
             required
           />
-          <button
-            type="submit"
-            class="bg-term-amber text-base-950 hover:bg-term-amber/90 shrink-0 rounded-md px-4 py-2 font-mono text-sm font-bold transition-colors"
-          >
+          <button type="submit" class="btn-primary shrink-0">
             Verificar
           </button>
         </form>

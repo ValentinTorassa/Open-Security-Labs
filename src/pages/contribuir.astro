@@ -15,7 +15,7 @@ const totalCommits = acks.reduce((n, c) => n + c.commits, 0);
 >
   <section class="py-12">
     <p class="rule-label">Contribuir</p>
-    <h1 class="text-base-50 mt-3 text-3xl font-bold sm:text-4xl">
+    <h1 class="text-base-50 mt-3 text-3xl sm:text-4xl">
       Sumá un lab, corregí un error, mejorá el material
     </h1>
     <p class="text-base-300 mt-4 text-lg leading-relaxed">
@@ -167,9 +167,7 @@ contributor: "TuUsuarioDeGitHub"  # opcional; default: el mantenedor
 
     <section class="mt-16">
       <p class="rule-label">Agradecimientos</p>
-      <h2 class="text-base-50 mt-3 text-2xl font-bold">
-        Gente que construyó esto
-      </h2>
+      <h2 class="text-base-50 mt-3 text-2xl">Gente que construyó esto</h2>
       <p class="text-base-300 mt-3 leading-relaxed">
         Open Security Labs existe gracias a quienes escriben labs, corrigen
         errores y mejoran el material. {acks.length}{" "}
@@ -185,7 +183,7 @@ contributor: "TuUsuarioDeGitHub"  # opcional; default: el mantenedor
                 href={profileUrl(c.github)}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="card group flex items-center gap-4 p-4 hover:-translate-y-0.5"
+                class="card group flex items-center gap-4 p-4"
               >
                 <img
                   src={avatarUrl(c.github, 96)}
@@ -197,7 +195,7 @@ contributor: "TuUsuarioDeGitHub"  # opcional; default: el mantenedor
                   class="border-base-700 h-12 w-12 flex-none rounded-full border bg-black"
                 />
                 <div class="min-w-0">
-                  <p class="text-base-50 group-hover:text-term-green truncate font-semibold">
+                  <p class="text-base-50 group-hover:text-base-50 truncate font-semibold">
                     {c.name}
                   </p>
                   <p class="text-base-400 truncate text-sm">{c.role}</p>
@@ -214,7 +212,7 @@ contributor: "TuUsuarioDeGitHub"  # opcional; default: el mantenedor
     </section>
 
     <div
-      class="border-base-700 bg-base-850/40 text-base-300 mt-10 rounded-xl border p-6 text-sm"
+      class="border-base-700 bg-base-900 text-base-300 mt-10 rounded-lg border p-6 text-sm"
     >
       <p>
         Para detalles completos mirá <code class="mono">CONTRIBUTING.md</code>, {

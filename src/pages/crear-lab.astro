@@ -18,20 +18,10 @@ const pathOptions = paths.map((path) => ({
   width="wide"
 >
   <section class="py-12">
-    <div
-      class="border-base-700 bg-base-950 relative overflow-hidden rounded-[1.75rem] border p-6 sm:p-8 lg:p-10"
-    >
-      <div
-        class="pointer-events-none absolute inset-0 opacity-80"
-        style="background: radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--color-term-green) 18%, transparent), transparent 32%), radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--color-term-blue) 14%, transparent), transparent 30%);"
-        aria-hidden="true"
-      >
-      </div>
+    <div class="border-base-700 rounded-lg border p-6 sm:p-8 lg:p-10">
       <div class="relative max-w-3xl">
         <p class="rule-label">Lab Studio</p>
-        <h1
-          class="text-base-50 mt-3 font-mono text-4xl leading-tight font-extrabold tracking-[-0.04em] sm:text-5xl"
-        >
+        <h1 class="text-base-50 mt-3 text-4xl leading-tight sm:text-5xl">
           Creá un lab sin pelearte con MDX.
         </h1>
         <p class="text-base-300 mt-5 text-lg leading-relaxed">
@@ -48,10 +38,10 @@ const pathOptions = paths.map((path) => ({
     </div>
 
     <div class="mt-8 grid gap-4 md:grid-cols-3">
-      <a href="#editor" class="card group p-4 hover:-translate-y-0.5">
+      <a href="#editor" class="card group p-4">
         <Icon name="file-text" size={20} strokeWidth={1.7} />
         <p
-          class="text-base-100 group-hover:text-term-green mt-3 font-mono text-sm font-semibold"
+          class="text-base-100 group-hover:text-base-50 mt-3 text-sm font-medium"
         >
           Crear lab con editor
         </p>
@@ -59,14 +49,14 @@ const pathOptions = paths.map((path) => ({
           Para labs simples: contenido, comandos, objetivos y evidencia. El MDX
           sale armado.
         </p>
-        <span class="text-term-green mt-3 block font-mono text-xs"
+        <span class="text-base-50 mt-3 block font-mono text-xs"
           >usar editor →</span
         >
       </a>
-      <a href="#idea-lab" class="card group p-4 hover:-translate-y-0.5">
+      <a href="#idea-lab" class="card group p-4">
         <Icon name="lightbulb" size={20} strokeWidth={1.7} />
         <p
-          class="text-base-100 group-hover:text-term-green mt-3 font-mono text-sm font-semibold"
+          class="text-base-100 group-hover:text-base-50 mt-3 text-sm font-medium"
         >
           Proponer una idea
         </p>
@@ -74,14 +64,14 @@ const pathOptions = paths.map((path) => ({
           Si no querés implementarla, abrí un issue con el problema, audiencia y
           evidencia esperada.
         </p>
-        <span class="text-term-green mt-3 block font-mono text-xs"
+        <span class="text-base-50 mt-3 block font-mono text-xs"
           >abrir idea →</span
         >
       </a>
-      <a href="#clonar-repo" class="card group p-4 hover:-translate-y-0.5">
+      <a href="#clonar-repo" class="card group p-4">
         <Icon name="workflow" size={20} strokeWidth={1.7} />
         <p
-          class="text-base-100 group-hover:text-term-green mt-3 font-mono text-sm font-semibold"
+          class="text-base-100 group-hover:text-base-50 mt-3 text-sm font-medium"
         >
           Clonar para algo grande
         </p>
@@ -89,7 +79,7 @@ const pathOptions = paths.map((path) => ({
           Visuales, ejercicios interactivos, tools o componentes nuevos conviene
           hacerlos desde el repo.
         </p>
-        <span class="text-term-green mt-3 block font-mono text-xs"
+        <span class="text-base-50 mt-3 block font-mono text-xs"
           >ver flujo →</span
         >
       </a>
@@ -105,7 +95,7 @@ const pathOptions = paths.map((path) => ({
             <span class="rule-label mb-2 block">Ruta</span>
             <select
               data-field="path"
-              class="border-base-700 bg-base-850 text-base-100 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
             >
               {
                 pathOptions.map((path) => (
@@ -119,7 +109,7 @@ const pathOptions = paths.map((path) => ({
             <span class="rule-label mb-2 block">Nivel</span>
             <select
               data-field="level"
-              class="border-base-700 bg-base-850 text-base-100 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
             >
               <option value="beginner">Inicial</option>
               <option value="intermediate">Intermedio</option>
@@ -134,7 +124,7 @@ const pathOptions = paths.map((path) => ({
             data-field="prerequisites"
             rows="3"
             placeholder="Uno por línea. Ej: Una terminal con curl instalado"
-            class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
+            class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
           ></textarea>
         </label>
 
@@ -144,7 +134,7 @@ const pathOptions = paths.map((path) => ({
             data-field="title"
             type="text"
             placeholder="Ej: TLS sin magia"
-            class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+            class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
           />
         </label>
 
@@ -154,7 +144,7 @@ const pathOptions = paths.map((path) => ({
             data-field="description"
             rows="2"
             placeholder="Qué aprende alguien y por qué importa."
-            class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
+            class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
           ></textarea>
         </label>
 
@@ -167,7 +157,7 @@ const pathOptions = paths.map((path) => ({
               min="10"
               max="180"
               value="30"
-              class="border-base-700 bg-base-850 text-base-100 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
             />
           </label>
           <label class="block sm:col-span-2">
@@ -176,7 +166,7 @@ const pathOptions = paths.map((path) => ({
               data-field="tags"
               type="text"
               placeholder="linux, redes, aws"
-              class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
             />
           </label>
         </div>
@@ -188,7 +178,7 @@ const pathOptions = paths.map((path) => ({
               data-field="objectives"
               rows="5"
               placeholder="Uno por línea"
-              class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
             ></textarea>
           </label>
           <label class="block">
@@ -197,7 +187,7 @@ const pathOptions = paths.map((path) => ({
               data-field="evidence"
               rows="5"
               placeholder="Qué va a entregar quien haga el lab"
-              class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
             ></textarea>
           </label>
         </div>
@@ -208,7 +198,7 @@ const pathOptions = paths.map((path) => ({
             data-field="commands"
             rows="3"
             placeholder="Uno por línea. Ej: curl -Iv https://example.com"
-            class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+            class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
           ></textarea>
         </label>
 
@@ -218,7 +208,7 @@ const pathOptions = paths.map((path) => ({
             data-field="body"
             rows="7"
             placeholder="Escribí la explicación central. Después la podés mejorar en GitHub."
-            class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm leading-relaxed outline-none"
+            class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm leading-relaxed outline-none"
           ></textarea>
         </label>
 
@@ -228,7 +218,7 @@ const pathOptions = paths.map((path) => ({
             data-field="challenge"
             rows="3"
             placeholder="Una consigna concreta que obligue a aplicar lo aprendido."
-            class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
+            class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
           ></textarea>
         </label>
 
@@ -238,7 +228,7 @@ const pathOptions = paths.map((path) => ({
             data-field="contributor"
             type="text"
             placeholder="TuUsuarioDeGitHub"
-            class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+            class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
           />
         </label>
       </form>
@@ -274,10 +264,10 @@ const pathOptions = paths.map((path) => ({
         </div>
 
         <div
-          class="border-base-700 bg-base-950 overflow-hidden rounded-xl border"
+          class="border-base-700 bg-base-950 overflow-hidden rounded-lg border"
         >
           <div
-            class="border-base-800 flex items-center justify-between border-b px-4 py-3"
+            class="border-base-700 flex items-center justify-between border-b px-4 py-3"
           >
             <p class="text-base-400 font-mono text-xs">preview.mdx</p>
             <span class="text-term-green font-mono text-[0.65rem]">live</span>
@@ -292,7 +282,7 @@ const pathOptions = paths.map((path) => ({
       <div class="grid gap-5 lg:grid-cols-[0.85fr_1fr]">
         <div class="card p-5">
           <p class="rule-label">Idea de lab</p>
-          <h2 class="text-base-50 mt-3 font-mono text-2xl font-bold">
+          <h2 class="text-base-50 mt-3 text-2xl">
             No hace falta que lo implementes vos.
           </h2>
           <p class="text-base-300 mt-3 leading-relaxed">
@@ -301,13 +291,13 @@ const pathOptions = paths.map((path) => ({
             después.
           </p>
           <div class="mt-5 grid gap-3 text-sm">
-            <div class="border-base-800 bg-base-950/45 rounded-lg border p-3">
+            <div class="border-base-700 bg-base-950 rounded-lg border p-3">
               <p class="text-term-green font-mono text-xs">buena idea</p>
               <p class="text-base-400 mt-1">
                 Problema concreto + contexto + qué evidencia dejaría el lab.
               </p>
             </div>
-            <div class="border-base-800 bg-base-950/45 rounded-lg border p-3">
+            <div class="border-base-700 bg-base-950 rounded-lg border p-3">
               <p class="text-term-red font-mono text-xs">mala idea</p>
               <p class="text-base-400 mt-1">
                 “Hagan algo de Kubernetes” sin caso, objetivo ni criterio de
@@ -323,7 +313,7 @@ const pathOptions = paths.map((path) => ({
               <span class="rule-label mb-2 block">Ruta sugerida</span>
               <select
                 data-idea-field="path"
-                class="border-base-700 bg-base-850 text-base-100 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+                class="border-base-700 bg-base-950 text-base-100 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
               >
                 {
                   pathOptions.map((path) => (
@@ -339,7 +329,7 @@ const pathOptions = paths.map((path) => ({
                 data-idea-field="title"
                 type="text"
                 placeholder="Ej: Lab de logs y detección en Linux"
-                class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+                class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
               />
             </label>
           </div>
@@ -349,7 +339,7 @@ const pathOptions = paths.map((path) => ({
               data-idea-field="newPath"
               type="text"
               placeholder="Ej: Observabilidad y logs"
-              class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full rounded-lg border px-3 py-2.5 font-mono text-sm outline-none"
             />
             <span class="text-base-500 mt-2 block text-xs">
               Si esta idea no entra en las rutas actuales, proponé acá el nombre
@@ -362,7 +352,7 @@ const pathOptions = paths.map((path) => ({
               data-idea-field="goal"
               rows="3"
               placeholder="Qué problema real resuelve, para quién sirve y qué concepto tiene que quedar claro."
-              class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
             ></textarea>
           </label>
           <label class="block">
@@ -371,7 +361,7 @@ const pathOptions = paths.map((path) => ({
               data-idea-field="evidence"
               rows="3"
               placeholder="Ej: comandos, writeup, diagrama, screenshot, repo de juguete."
-              class="border-base-700 bg-base-850 text-base-100 placeholder:text-base-500 focus:border-term-green w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
+              class="border-base-700 bg-base-950 text-base-100 placeholder:text-base-500 focus:border-base-400 w-full resize-y rounded-lg border px-3 py-2.5 text-sm outline-none"
             ></textarea>
           </label>
           <div class="flex flex-wrap gap-2">
@@ -403,20 +393,14 @@ const pathOptions = paths.map((path) => ({
 
     <section id="contribuir-lab" class="scroll-mt-20 pt-12">
       <div
-        class="border-base-700 bg-base-900 relative overflow-hidden rounded-2xl border p-6 sm:p-8"
+        class="border-base-700 bg-base-900 relative overflow-hidden rounded-lg border p-6 sm:p-8"
       >
-        <div
-          class="pointer-events-none absolute inset-0 opacity-70"
-          style="background: linear-gradient(135deg, color-mix(in srgb, var(--color-term-green) 10%, transparent), transparent 48%), radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-term-amber) 13%, transparent), transparent 34%);"
-          aria-hidden="true"
-        >
-        </div>
         <div
           class="relative grid gap-7 lg:grid-cols-[1fr_0.8fr] lg:items-start"
         >
           <div>
             <p class="rule-label">Contribuí con un lab</p>
-            <h2 class="text-base-50 mt-3 font-mono text-2xl font-bold">
+            <h2 class="text-base-50 mt-3 text-2xl">
               Del creador a una Pull Request revisable.
             </h2>
             <p class="text-base-300 mt-3 leading-relaxed">
@@ -441,24 +425,24 @@ const pathOptions = paths.map((path) => ({
           </div>
 
           <div class="grid gap-3">
-            <div class="border-base-800 bg-base-950/45 rounded-xl border p-4">
-              <p class="text-term-green font-mono text-xs">check_01</p>
+            <div class="border-base-700 bg-base-950 rounded-lg border p-4">
+              <p class="text-base-500 font-mono text-xs">check_01</p>
               <p class="text-base-100 mt-1 font-semibold">Seguro y local</p>
               <p class="text-base-400 mt-1 text-sm leading-relaxed">
                 Sin secretos, datos reales, targets externos ni credenciales de
                 verdad. Usá ejemplos de juguete.
               </p>
             </div>
-            <div class="border-base-800 bg-base-950/45 rounded-xl border p-4">
-              <p class="text-term-blue font-mono text-xs">check_02</p>
+            <div class="border-base-700 bg-base-950 rounded-lg border p-4">
+              <p class="text-base-500 font-mono text-xs">check_02</p>
               <p class="text-base-100 mt-1 font-semibold">Con evidencia</p>
               <p class="text-base-400 mt-1 text-sm leading-relaxed">
                 El lab termina con comandos, writeup, diagrama, captura o repo
                 reproducible.
               </p>
             </div>
-            <div class="border-base-800 bg-base-950/45 rounded-xl border p-4">
-              <p class="text-term-amber font-mono text-xs">check_03</p>
+            <div class="border-base-700 bg-base-950 rounded-lg border p-4">
+              <p class="text-base-500 font-mono text-xs">check_03</p>
               <p class="text-base-100 mt-1 font-semibold">
                 Directo y revisable
               </p>
@@ -477,7 +461,7 @@ const pathOptions = paths.map((path) => ({
         <div class="grid gap-6 lg:grid-cols-[1fr_0.95fr] lg:items-start">
           <div>
             <p class="rule-label">Cuando el editor no alcanza</p>
-            <h2 class="text-base-50 mt-3 font-mono text-2xl font-bold">
+            <h2 class="text-base-50 mt-3 text-2xl">
               Para visuales, ejercicios y tools, cloná el repo.
             </h2>
             <p class="text-base-300 mt-3 leading-relaxed">
@@ -499,9 +483,9 @@ const pathOptions = paths.map((path) => ({
             </div>
           </div>
           <div
-            class="border-base-800 bg-base-950 overflow-hidden rounded-xl border"
+            class="border-base-700 bg-base-950 overflow-hidden rounded-lg border"
           >
-            <div class="border-base-800 border-b px-4 py-3">
+            <div class="border-base-700 border-b px-4 py-3">
               <p class="text-base-400 font-mono text-xs">terminal</p>
             </div>
             <pre

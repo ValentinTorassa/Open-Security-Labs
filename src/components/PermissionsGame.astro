@@ -4,13 +4,11 @@
 ---
 
 <section
-  class="not-prose border-term-green/30 bg-term-green/5 my-8 rounded-xl border p-5"
+  class="not-prose border-base-700 bg-base-900 my-8 rounded-lg border p-5"
   data-perms-game
 >
-  <h3
-    class="text-term-green flex items-center gap-2 font-mono text-sm font-semibold"
-  >
-    <span aria-hidden="true">▸</span> Juego: de rwx a octal
+  <h3 class="text-base-50 flex items-center gap-2 text-sm">
+    <span class="text-term-green" aria-hidden="true">▸</span> Juego: de rwx a octal
   </h3>
   <p class="text-base-400 mt-1 text-xs">
     Traducí los permisos a sus tres dígitos. <code class="text-base-300"
@@ -34,12 +32,9 @@
         placeholder="644"
         data-perms-input
         aria-label="Permisos en octal"
-        class="border-base-600 bg-base-850 text-base-50 focus:border-term-green w-24 rounded-md border px-3 py-2 text-center font-mono text-lg outline-none"
+        class="border-base-600 bg-base-950 text-base-50 focus:border-base-400 w-24 rounded-md border px-3 py-2 text-center font-mono text-lg outline-none"
       />
-      <button
-        type="button"
-        data-perms-check
-        class="bg-term-green text-base-950 rounded-md px-4 py-2 font-mono text-sm font-semibold transition-transform hover:-translate-y-0.5"
+      <button type="button" data-perms-check class="btn-primary"
         >Verificar</button
       >
       <button

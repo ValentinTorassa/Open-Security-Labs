@@ -3,45 +3,46 @@
 
 /* ===========================================================================
    Open Security Labs - sistema visual
-   Dark-first. Terminal + cuaderno de ingeniería + mapa de sistemas.
-   Paleta sobria (familia GitHub dark), sin neón cyberpunk.
+   Negro puro, Geist y Geist Mono, líneas finas y un botón blanco.
+   El color queda para lo que significa algo: el prompt de la terminal, el
+   progreso, los avisos y la ruta de cada lab.
    =========================================================================== */
 
 @theme {
   --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
   --font-mono:
-    "JetBrains Mono Variable", ui-monospace, "SF Mono", "Fira Code", "Menlo",
+    "Geist Mono Variable", ui-monospace, "SF Mono", "Menlo", "Consolas",
     monospace;
 
-  /* Base near-black, levemente verdosa/fría */
-  --color-base-950: #07090a;
-  --color-base-900: #0b0f11;
-  --color-base-850: #0f1417;
-  --color-base-800: #12181b;
-  --color-base-700: #1a2228;
-  --color-base-600: #273139;
+  /* Escala neutra, sin tinte: 950 es la página y 50 la tinta más fuerte. */
+  --color-base-950: #000000;
+  --color-base-900: #0a0a0a;
+  --color-base-850: #111111;
+  --color-base-800: #1a1a1a;
+  --color-base-700: #262626;
+  --color-base-600: #3d3d3d;
   /* 500/400 son texto apagado: mínimos WCAG AA (≥4.5:1) sobre base-950. */
-  --color-base-500: #6c7d88;
-  --color-base-400: #7d8b94;
-  --color-base-300: #8a9aa3;
-  --color-base-200: #b9c4cb;
-  --color-base-100: #dde4e8;
-  --color-base-50: #f1f5f6;
+  --color-base-500: #7d7d7d;
+  --color-base-400: #8f8f8f;
+  --color-base-300: #a1a1a1;
+  --color-base-200: #d0d0d0;
+  --color-base-100: #ededed;
+  --color-base-50: #ffffff;
 
-  /* Acentos de terminal */
-  --color-term-green: #56d364;
-  --color-term-cyan: #39c5cf;
-  --color-term-amber: #e3b341;
-  --color-term-red: #ff7b72;
-  --color-term-violet: #bc8cff;
-  --color-term-blue: #58a6ff;
+  /* Colores con significado */
+  --color-term-green: #62c073;
+  --color-term-cyan: #0ac7b4;
+  --color-term-amber: #f2a20d;
+  --color-term-red: #ff6166;
+  --color-term-violet: #bf7af0;
+  --color-term-blue: #52a8ff;
 
-  --color-accent: #56d364;
+  --color-accent: #ffffff;
 }
 
-/* Animaciones de la landing: cursor parpadeante + flotación de la terminal. */
+/* Cursor de la terminal del hero. */
 @keyframes vtBlink {
   0%,
   49% {
@@ -53,24 +54,13 @@
   }
 }
 
-@keyframes vtFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  [class*="vtFloat"],
   [class*="vtBlink"] {
     animation: none !important;
   }
 }
 
-/* Tema claro: invierte la escala base y oscurece los acentos para contraste.
+/* Tema claro: invierte la escala base y oscurece los colores para contraste.
    Va sin @layer (unlayered) para ganarle a las vars de @theme en todos los
    consumidores, sin importar la capa donde se usen.
    Se activa con data-theme="light" en <html> (ver script en BaseLayout). */
@@ -78,32 +68,35 @@
   color-scheme: light;
 
   --color-base-950: #ffffff;
-  --color-base-900: #f6f8fa;
-  --color-base-850: #eef1f4;
-  --color-base-800: #e6eaee;
-  --color-base-700: #d6dde3;
-  --color-base-600: #b4bfc8;
+  --color-base-900: #fafafa;
+  --color-base-850: #f5f5f5;
+  --color-base-800: #efefef;
+  --color-base-700: #e5e5e5;
+  --color-base-600: #c9c9c9;
   /* AA sobre blanco (≥4.5:1). */
-  --color-base-500: #6b7680;
-  --color-base-400: #5d6b75;
-  --color-base-300: #424d56;
-  --color-base-200: #2b343b;
-  --color-base-100: #1a2128;
-  --color-base-50: #0b0f11;
+  --color-base-500: #707070;
+  --color-base-400: #666666;
+  --color-base-300: #4d4d4d;
+  --color-base-200: #333333;
+  --color-base-100: #171717;
+  --color-base-50: #000000;
 
-  --color-term-green: #1a7f37;
-  --color-term-cyan: #0e7490;
-  --color-term-amber: #9a6700;
-  --color-term-red: #cf222e;
-  --color-term-violet: #8250df;
-  --color-term-blue: #0969da;
+  --color-term-green: #297a3a;
+  --color-term-cyan: #067a6e;
+  --color-term-amber: #a35200;
+  --color-term-red: #cb2a2f;
+  --color-term-violet: #7820bc;
+  --color-term-blue: #0068d6;
 
-  --color-accent: #1a7f37;
+  --color-accent: #000000;
 }
 
 @layer base {
   :root {
     color-scheme: dark;
+    /* Las dos líneas del sitio: la de siempre y la que marca hover o énfasis. */
+    --line: var(--color-base-700);
+    --line-strong: var(--color-base-600);
   }
 
   html {
@@ -115,18 +108,14 @@
     background-color: var(--color-base-950);
     color: var(--color-base-200);
     font-family: var(--font-sans);
-    font-feature-settings: "cv05", "ss01";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: color-mix(
-      in srgb,
-      var(--color-term-green) 30%,
-      transparent
-    );
-    color: var(--color-base-50);
+    background-color: var(--color-base-50);
+    color: var(--color-base-950);
   }
 
   h1,
@@ -134,16 +123,32 @@
   h3,
   h4 {
     color: var(--color-base-50);
-    letter-spacing: -0.02em;
+    font-weight: 600;
     text-wrap: balance;
+  }
+
+  /* Geist pide el interletrado más apretado cuanto más grande es el cuerpo. */
+  h1 {
+    letter-spacing: -0.045em;
+  }
+  h2 {
+    letter-spacing: -0.035em;
+  }
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
   }
 
   a {
     text-decoration: none;
   }
 
+  kbd {
+    font-family: var(--font-mono);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-term-green);
+    outline: 2px solid var(--color-base-50);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -156,129 +161,139 @@
 }
 
 @layer components {
-  /* Grid de fondo sutil tipo mapa de sistemas / blueprint */
+  /* Cuadrícula de fondo, apenas visible, detrás del hero. */
   .bg-grid {
     background-image:
       linear-gradient(
         to right,
-        color-mix(in srgb, var(--color-base-500) 9%, transparent) 1px,
+        color-mix(in srgb, var(--color-base-50) 5%, transparent) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--color-base-500) 9%, transparent) 1px,
+        color-mix(in srgb, var(--color-base-50) 5%, transparent) 1px,
         transparent 1px
       );
-    background-size: 44px 44px;
+    background-size: 56px 56px;
   }
 
-  /* Resplandor radial muy tenue para el hero */
-  .bg-glow {
-    background: radial-gradient(
-      60% 50% at 50% 0%,
-      color-mix(in srgb, var(--color-term-green) 10%, transparent) 0%,
-      transparent 70%
-    );
-  }
-
-  /* Hero premium: marco técnico sobrio, sin blobs ni decoración gratuita. */
+  /* Marco del hero: un rectángulo de líneas finas con una cruz en dos
+     esquinas, como las marcas de registro de un plano. */
   .hero-frame {
     position: relative;
-    border: 1px solid color-mix(in srgb, var(--color-base-600) 72%, transparent);
-    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background: var(--color-base-950);
+  }
+
+  .hero-frame::before,
+  .hero-frame::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 23px;
+    height: 23px;
+    pointer-events: none;
     background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-base-900) 82%, transparent),
-        color-mix(in srgb, var(--color-base-950) 88%, transparent)
-      ),
-      color-mix(in srgb, var(--color-base-950) 92%, transparent);
+      linear-gradient(var(--color-base-300), var(--color-base-300)) center /
+        100% 1px no-repeat,
+      linear-gradient(var(--color-base-300), var(--color-base-300)) center / 1px
+        100% no-repeat;
   }
 
   .hero-frame::before {
-    content: "";
-    position: absolute;
-    inset: 0.65rem;
-    pointer-events: none;
-    border-radius: 0.7rem;
-    background:
-      linear-gradient(var(--color-term-green), var(--color-term-green)) left
-        top / 2.4rem 1px no-repeat,
-      linear-gradient(var(--color-term-green), var(--color-term-green)) left
-        top / 1px 2.4rem no-repeat,
-      linear-gradient(var(--color-term-green), var(--color-term-green)) right
-        top / 2.4rem 1px no-repeat,
-      linear-gradient(var(--color-term-green), var(--color-term-green)) right
-        top / 1px 2.4rem no-repeat,
-      linear-gradient(var(--color-term-green), var(--color-term-green)) left
-        bottom / 2.4rem 1px no-repeat,
-      linear-gradient(var(--color-term-green), var(--color-term-green)) left
-        bottom / 1px 2.4rem no-repeat,
-      linear-gradient(var(--color-term-green), var(--color-term-green)) right
-        bottom / 2.4rem 1px no-repeat,
-      linear-gradient(var(--color-term-green), var(--color-term-green)) right
-        bottom / 1px 2.4rem no-repeat;
-    opacity: 0.35;
+    top: -12px;
+    left: -12px;
+  }
+
+  .hero-frame::after {
+    right: -12px;
+    bottom: -12px;
   }
 
   .hero-token {
-    border: 1px solid var(--color-base-700);
-    border-radius: 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
     color: var(--color-base-300);
-    background: color-mix(in srgb, var(--color-base-850) 62%, transparent);
-    padding: 0.28rem 0.48rem;
+    padding: 0.2rem 0.6rem;
   }
 
+  /* La terminal es siempre oscura, también en el tema claro. */
   .terminal-object {
-    --color-base-950: #07090a;
-    --color-base-900: #0b0f11;
-    --color-base-850: #0f1417;
-    --color-base-800: #12181b;
-    --color-base-700: #1a2228;
-    --color-base-600: #273139;
-    --color-base-500: #6c7d88;
-    --color-base-400: #7d8b94;
-    --color-base-300: #b9c4cb;
-    --color-base-200: #dde4e8;
-    --color-base-100: #f1f5f6;
+    --color-base-950: #000000;
+    --color-base-900: #0a0a0a;
+    --color-base-850: #111111;
+    --color-base-800: #1a1a1a;
+    --color-base-700: #262626;
+    --color-base-600: #3d3d3d;
+    --color-base-500: #7d7d7d;
+    --color-base-400: #8f8f8f;
+    --color-base-300: #a1a1a1;
+    --color-base-200: #d0d0d0;
+    --color-base-100: #ededed;
     --color-base-50: #ffffff;
-    --color-term-green: #56d364;
-    --color-term-blue: #58a6ff;
-    --color-term-amber: #e3b341;
-    border: 1px solid color-mix(in srgb, var(--color-base-500) 78%, transparent);
-    background: var(--color-base-950);
-    box-shadow: inset 0 1px 0
-      color-mix(in srgb, var(--color-base-50) 6%, transparent);
+    --color-term-green: #62c073;
+    --color-term-blue: #52a8ff;
+    --color-term-amber: #f2a20d;
+    background: var(--color-base-900);
     color-scheme: dark;
   }
 
   .terminal-object__header {
-    background: color-mix(in srgb, var(--color-base-850) 78%, transparent);
+    background: var(--color-base-900);
   }
 
   .terminal-object__body {
-    background:
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--color-base-900) 38%, transparent),
-        transparent 44%
-      ),
-      #0a0e14;
+    background: var(--color-base-900);
   }
 
   @media (max-width: 640px) {
     .hero-frame {
       border-right: 0;
       border-left: 0;
-      border-radius: 0;
       margin-right: -1.25rem;
       margin-left: -1.25rem;
     }
 
-    .hero-frame::before {
-      inset: 0.5rem;
-      opacity: 0.24;
+    .hero-frame::before,
+    .hero-frame::after {
+      display: none;
     }
+  }
+
+  /* Celdas que comparten borde: una grilla con líneas de 1px entre los
+     items en vez de tarjetas sueltas. Los hijos directos son las celdas. */
+  .cells {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--line);
+  }
+
+  .cells > * {
+    background: var(--color-base-950);
+    transition: background-color 0.15s ease;
+  }
+
+  .cells > a:hover {
+    background: var(--color-base-900);
+  }
+
+  /* Encabezado de sección: etiqueta mono chica arriba del título. */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-base-400);
+  }
+
+  .section-label > span:first-child {
+    color: var(--color-base-50);
   }
 
   /* Texto monoespaciado con el prompt de terminal */
@@ -292,11 +307,11 @@
     font-family: var(--font-mono);
   }
 
-  /* Línea divisoria con etiqueta, estilo cuaderno técnico */
+  /* Etiqueta chica en mono, para rotular bloques. */
   .rule-label {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-base-400);
   }
@@ -311,53 +326,42 @@
     color: color-mix(in srgb, var(--accent) 72%, black);
   }
 
-  /* Botones reutilizables: una sola fuente de verdad para el acento. */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 10px;
-    padding: 0.625rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 700;
-    white-space: nowrap;
-    background-color: var(--color-term-green);
-    color: var(--color-base-950);
-    transition:
-      transform 0.15s ease,
-      filter 0.15s ease;
-  }
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.1);
-  }
-
+  /* Botones: el principal es la tinta sobre el fondo (blanco sobre negro). */
+  .btn-primary,
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 10px;
-    padding: 0.625rem 1.25rem;
-    font-family: var(--font-mono);
+    min-height: 2.5rem;
+    border-radius: 6px;
+    padding: 0 1rem;
+    font-family: var(--font-sans);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 500;
     white-space: nowrap;
-    border: 1px solid var(--color-base-600);
-    color: var(--color-base-100);
     transition:
+      background-color 0.15s ease,
       border-color 0.15s ease,
-      background-color 0.15s ease;
+      color 0.15s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--color-base-50);
+    color: var(--color-base-950);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-base-200);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background-color: var(--color-base-950);
+    color: var(--color-base-100);
   }
   .btn-ghost:hover {
-    border-color: var(--color-term-green);
-    background-color: color-mix(
-      in srgb,
-      var(--color-term-green) 6%,
-      transparent
-    );
+    border-color: var(--line-strong);
+    background-color: var(--color-base-900);
   }
 
   /* Toggle de tema: muestra el ícono del tema al que se va a cambiar. */
@@ -371,16 +375,9 @@
     display: inline;
   }
 
-  /* Mantiene compatibilidad con markup existente sin sumar glow decorativo. */
-  .glow-green {
-    box-shadow: none;
-  }
-
   /* Insignias: estado bloqueado vs ganado (lo togglea el script de /perfil). */
   .badge-card {
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
+    transition: border-color 0.2s ease;
   }
   .badge-card[data-earned="false"] .badge-medal {
     filter: grayscale(1);
@@ -406,131 +403,126 @@
     display: none;
   }
   .badge-card[data-earned="true"] {
-    border-color: color-mix(in srgb, var(--badge) 40%, transparent);
-    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--badge) 45%, var(--line));
   }
   .badge-card[data-earned="true"] .badge-name {
     color: var(--color-base-50);
   }
-  .badge-card[data-earned="true"] .badge-medal {
-    filter: drop-shadow(
-      0 0 14px color-mix(in srgb, var(--badge) 45%, transparent)
-    );
-  }
 
-  /* Card base reutilizable */
+  /* Card base reutilizable: fondo de la página, una línea y nada más. */
   .card {
     position: relative;
     overflow: hidden;
-    background-color: color-mix(
-      in srgb,
-      var(--color-base-850) 80%,
-      transparent
-    );
-    border: 1px solid var(--color-base-700);
-    border-radius: 0.75rem;
+    background-color: var(--color-base-950);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
     transition:
-      border-color 0.2s ease,
-      transform 0.2s ease,
-      background-color 0.2s ease,
-      box-shadow 0.2s ease;
+      border-color 0.15s ease,
+      background-color 0.15s ease;
   }
 
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      circle at 18% 0%,
-      color-mix(
-        in srgb,
-        var(--accent, var(--color-term-green)) 14%,
-        transparent
-      ),
-      transparent 38%
-    );
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .card:hover {
-    border-color: color-mix(
-      in srgb,
-      var(--accent, var(--color-term-green)) 42%,
-      var(--color-base-500)
-    );
-    box-shadow: 0 18px 50px
-      color-mix(
-        in srgb,
-        var(--accent, var(--color-term-green)) 12%,
-        transparent
-      );
-  }
-
-  .card:hover::before {
-    opacity: 1;
+  a.card:hover,
+  button.card:hover {
+    border-color: var(--line-strong);
+    background-color: var(--color-base-900);
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Tipografía de los labs (prose). Ajustamos el tema `invert` a la paleta.
+   Tipografía de los labs (prose). Va sin @layer: el plugin de typography
+   emite `.prose-invert` en la capa de utilidades, que le gana a components,
+   así que dentro de una capa estas reglas no llegaban a aplicarse.
    --------------------------------------------------------------------------- */
+.lab-prose {
+  --tw-prose-body: var(--color-base-200);
+  --tw-prose-headings: var(--color-base-50);
+  --tw-prose-lead: var(--color-base-300);
+  --tw-prose-links: var(--color-base-50);
+  --tw-prose-bold: var(--color-base-50);
+  --tw-prose-counters: var(--color-base-400);
+  --tw-prose-bullets: var(--color-base-600);
+  --tw-prose-hr: var(--color-base-700);
+  --tw-prose-quotes: var(--color-base-100);
+  --tw-prose-quote-borders: var(--color-base-600);
+  --tw-prose-captions: var(--color-base-400);
+  --tw-prose-code: var(--color-base-100);
+  --tw-prose-pre-code: var(--color-base-100);
+  --tw-prose-pre-bg: var(--color-base-900);
+  --tw-prose-th-borders: var(--color-base-600);
+  --tw-prose-td-borders: var(--color-base-700);
+}
+
+.lab-prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+  font-weight: 600;
+}
+
+/* Links: subrayado fino que se oscurece al pasar el mouse. */
+.lab-prose :where(a):not(:where(.not-prose, .not-prose *)) {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-base-500);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.lab-prose :where(a):not(:where(.not-prose, .not-prose *)):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Code inline */
+.lab-prose :where(code):not(:where(pre code, .not-prose, .not-prose *)) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 400;
+  background-color: var(--color-base-800);
+  border: 1px solid var(--color-base-700);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.lab-prose :where(code)::before,
+.lab-prose :where(code)::after {
+  content: none;
+}
+
+/* Bloques de código de Shiki */
+.lab-prose :where(pre) {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border: 1px solid var(--color-base-700);
+  border-radius: 0.5rem;
+  padding: 1rem 1.1rem;
+}
+
+/* Shiki dual theme: el HTML sale con los colores claros inline y el tema
+   oscuro en vars --shiki-dark*. En dark (default) forzamos los colores del
+   tema oscuro; el fondo del bloque es siempre el de la paleta del sitio. */
+:root:not([data-theme="light"]) .astro-code,
+:root:not([data-theme="light"]) .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+.astro-code {
+  background-color: var(--color-base-900) !important;
+}
+
+.astro-code span {
+  background-color: transparent !important;
+}
+
 @layer components {
-  .lab-prose {
-    --tw-prose-body: var(--color-base-200);
-    --tw-prose-headings: var(--color-base-50);
-    --tw-prose-lead: var(--color-base-300);
-    --tw-prose-links: var(--color-term-green);
-    --tw-prose-bold: var(--color-base-50);
-    --tw-prose-counters: var(--color-base-400);
-    --tw-prose-bullets: var(--color-base-600);
-    --tw-prose-hr: var(--color-base-700);
-    --tw-prose-quotes: var(--color-base-100);
-    --tw-prose-quote-borders: var(--color-term-green);
-    --tw-prose-captions: var(--color-base-400);
-    --tw-prose-code: var(--color-base-100);
-    --tw-prose-pre-code: var(--color-base-100);
-    --tw-prose-pre-bg: var(--color-base-900);
-    --tw-prose-th-borders: var(--color-base-600);
-    --tw-prose-td-borders: var(--color-base-700);
-  }
-
-  .lab-prose :where(a):hover {
+  /* Link de texto fuera de la prosa de un lab. */
+  .link {
+    color: var(--color-base-50);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-base-500);
     text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
   }
 
-  /* Code inline */
-  .lab-prose :where(code):not(pre code) {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    background-color: var(--color-base-800);
-    border: 1px solid var(--color-base-700);
-    border-radius: 0.3rem;
-    padding: 0.1rem 0.35rem;
-  }
-
-  .lab-prose :where(code):not(pre code)::before,
-  .lab-prose :where(code):not(pre code)::after {
-    content: "";
-  }
-
-  /* Bloques de código de Shiki */
-  .lab-prose :where(pre) {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    border: 1px solid var(--color-base-700);
-    border-radius: 0.6rem;
-    padding: 1rem 1.1rem;
-  }
-
-  /* Shiki dual theme: el HTML sale con los colores claros inline y el tema
-     oscuro en vars --shiki-dark*. En dark (default) forzamos las vars; en
-     light (data-theme="light") quedan los valores inline tal cual. */
-  :root:not([data-theme="light"]) .astro-code,
-  :root:not([data-theme="light"]) .astro-code span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 }

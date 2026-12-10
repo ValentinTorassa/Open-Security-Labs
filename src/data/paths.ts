@@ -60,7 +60,7 @@ export const paths: LearningPath[] = [
       "Gestores de paquetes",
       "Hardening básico",
     ],
-    accent: "#56d364",
+    accent: "#62c073",
     icon: "terminal",
   },
   {
@@ -86,7 +86,7 @@ export const paths: LearningPath[] = [
       "Proxies y VPNs",
       "Latencia, timeouts y retries",
     ],
-    accent: "#39c5cf",
+    accent: "#0ac7b4",
     icon: "network",
   },
   {
@@ -113,7 +113,7 @@ export const paths: LearningPath[] = [
       "Arquitectura hexagonal",
       "Consistencia y fallos",
     ],
-    accent: "#bc8cff",
+    accent: "#bf7af0",
     icon: "server",
   },
   {
@@ -141,7 +141,7 @@ export const paths: LearningPath[] = [
       "Mentalidad de incidentes",
       "Costo y blast radius",
     ],
-    accent: "#58a6ff",
+    accent: "#52a8ff",
     icon: "cloud",
   },
   {
@@ -166,7 +166,7 @@ export const paths: LearningPath[] = [
       "Writeups de vulnerabilidades",
       "Divulgación responsable",
     ],
-    accent: "#ff7b72",
+    accent: "#ff6166",
     icon: "shield",
   },
   {
@@ -193,7 +193,7 @@ export const paths: LearningPath[] = [
       "Approval gates",
       "Backups seguros",
     ],
-    accent: "#e3b341",
+    accent: "#f2a20d",
     icon: "bot",
   },
 ];

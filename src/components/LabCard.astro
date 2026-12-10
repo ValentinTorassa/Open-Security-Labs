@@ -22,12 +22,12 @@ const levelSearchLabel: Record<string, string> = {
   advanced: "avanzado advanced dificil",
 };
 
-const accent = path?.accent ?? "#56d364";
+const accent = path?.accent ?? "#62c073";
 ---
 
 <a
   href={`/labs/${lab.id}/`}
-  class="card group flex flex-col p-5 hover:-translate-y-0.5"
+  class="card group flex flex-col p-5"
   style={`--accent: ${accent}`}
   data-lab-card
   data-lab-id={lab.id}
@@ -42,10 +42,12 @@ const accent = path?.accent ?? "#56d364";
   <div class="flex items-center justify-between gap-2">
     {
       showPath && path && (
-        <span
-          class="inline-flex items-center gap-1.5 font-mono text-xs"
-          style="color: var(--accent)"
-        >
+        <span class="text-base-300 inline-flex items-center gap-1.5 font-mono text-xs">
+          <span
+            class="h-1.5 w-1.5 rounded-full"
+            style="background: var(--accent)"
+            aria-hidden="true"
+          />
           {path.title}
         </span>
       )
@@ -63,9 +65,7 @@ const accent = path?.accent ?? "#56d364";
     </div>
   </div>
 
-  <h3
-    class="text-base-50 mt-3 text-base leading-snug font-semibold group-hover:text-[color:var(--accent)]"
-  >
+  <h3 class="text-base-50 mt-3 text-base leading-snug">
     {data.title}
   </h3>
 
@@ -73,9 +73,9 @@ const accent = path?.accent ?? "#56d364";
     {data.description}
   </p>
 
-  <div class="border-base-800 mt-4 flex items-center gap-2 border-t pt-3">
+  <div class="border-base-700 mt-4 flex items-center gap-2 border-t pt-3">
     <span
-      class="border-base-700 bg-base-800/60 text-base-400 rounded border px-2 py-0.5 font-mono text-[0.7rem]"
+      class="border-base-700 text-base-400 rounded-full border px-2 py-0.5 font-mono text-[0.68rem]"
     >
       <LabLevel level={data.level} />
     </span>
@@ -87,8 +87,7 @@ const accent = path?.accent ?? "#56d364";
         ))
     }
     <span
-      class="text-base-500 ml-auto font-mono transition-transform group-hover:translate-x-0.5"
-      style="color: var(--accent)"
+      class="text-base-500 group-hover:text-base-50 ml-auto font-mono transition-[color,transform] group-hover:translate-x-0.5"
       aria-hidden="true">→</span
     >
   </div>

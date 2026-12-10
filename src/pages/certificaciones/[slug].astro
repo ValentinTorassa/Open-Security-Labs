@@ -88,21 +88,19 @@ const domainsWithLabs = cert.domains.map((d) => ({
 <BaseLayout title={cert.name} description={cert.summary} width="default">
   <article class="py-12" style={`--accent: ${cert.accent}`}>
     <nav class="text-base-400 mb-6 font-mono text-xs" aria-label="Migas de pan">
-      <a href="/certificaciones/" class="hover:text-term-green"
-        >certificaciones</a
-      >
+      <a href="/certificaciones/" class="hover:text-base-50">certificaciones</a>
       <span class="text-base-500 mx-1.5" aria-hidden="true">/</span>
-      <span class="accent-text">{cert.slug}</span>
+      <span class="text-base-200">{cert.slug}</span>
     </nav>
 
     <!-- Header -->
     <header
-      class="border-base-800 flex flex-wrap items-start gap-4 border-b pb-8"
+      class="border-base-700 flex flex-wrap items-start gap-4 border-b pb-8"
     >
       {
         cert.badgeImage ? (
           <span
-            class="border-base-800 bg-base-950 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-3xl border p-3 shadow-[0_22px_55px_rgba(0,0,0,0.25)] ring-1 ring-white/10 sm:h-28 sm:w-28"
+            class="border-base-700 bg-base-950 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-3xl border p-3 sm:h-28 sm:w-28"
             aria-hidden="true"
           >
             <Image
@@ -121,8 +119,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
           <span
-            class="accent-text rounded border px-2 py-0.5"
-            style="border-color: color-mix(in srgb, var(--accent) 35%, transparent)"
+            class="accent-text border-base-700 rounded-full border px-2.5 py-0.5"
           >
             {cert.code}
           </span>
@@ -133,7 +130,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
           </span>
           <span class="text-base-400">· {cert.vendor}</span>
         </div>
-        <h1 class="text-base-50 mt-3 text-3xl font-bold sm:text-4xl">
+        <h1 class="text-base-50 mt-3 text-3xl sm:text-4xl">
           {cert.name}
         </h1>
         <p class="text-base-300 mt-3 text-lg leading-relaxed">{cert.summary}</p>
@@ -142,15 +139,15 @@ const domainsWithLabs = cert.domains.map((d) => ({
 
     <!-- Datos del examen -->
     <section class="mt-10">
-      <h2 class="text-base-50 text-xl font-semibold">Datos del examen</h2>
+      <h2 class="text-base-50 text-xl">Datos del examen</h2>
       <p class="text-base-400 mt-1 text-sm">
         Valores aproximados. Confirmá siempre en la guía oficial vigente.
       </p>
       <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {
           examFacts.map((f) => (
-            <div class="border-base-800 bg-base-850/30 rounded-lg border p-4">
-              <span class="accent-text flex items-center gap-2 font-mono text-xs">
+            <div class="border-base-700 bg-base-900 rounded-lg border p-4">
+              <span class="text-base-400 flex items-center gap-2 font-mono text-xs">
                 <Icon name={f.icon} size={15} />
                 {f.label}
               </span>
@@ -163,8 +160,8 @@ const domainsWithLabs = cert.domains.map((d) => ({
 
     <!-- Recursos de estudio recomendados (PROTAGONISMO) -->
     <section class="mt-12">
-      <h2 class="text-base-50 flex items-center gap-2 text-xl font-semibold">
-        <Icon name="file-text" size={20} class="text-term-green" />
+      <h2 class="text-base-50 flex items-center gap-2 text-xl">
+        <Icon name="file-text" size={20} class="text-base-300" />
         Recursos recomendados
       </h2>
       <p class="text-base-400 mt-1 text-sm">
@@ -178,7 +175,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
               href={res.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="border-base-800 bg-base-850/30 group relative flex flex-col justify-between rounded-xl border p-5 transition-colors hover:border-[color:var(--accent)]"
+              class="border-base-700 bg-base-900 group hover:border-base-600 relative flex flex-col justify-between rounded-lg border p-5 transition-colors"
             >
               <div>
                 <div class="flex items-center justify-between gap-2">
@@ -196,14 +193,14 @@ const domainsWithLabs = cert.domains.map((d) => ({
                     {res.free ? "Gratis" : "De pago"}
                   </span>
                 </div>
-                <h3 class="text-base-100 mt-2.5 font-mono text-sm font-semibold transition-colors group-hover:text-[color:var(--accent)]">
+                <h3 class="text-base-100 mt-2.5 text-sm transition-colors">
                   {res.name}
                 </h3>
                 <p class="text-base-400 mt-2 text-xs leading-relaxed">
                   {res.desc}
                 </p>
               </div>
-              <div class="text-base-400 mt-4 flex items-center font-mono text-[0.7rem] transition-colors group-hover:text-[color:var(--accent)]">
+              <div class="text-base-400 mt-4 flex items-center font-mono text-[0.7rem] transition-colors">
                 <span>Acceder al recurso</span>
                 <span class="ml-1 transition-transform group-hover:translate-x-0.5">
                   →
@@ -216,11 +213,9 @@ const domainsWithLabs = cert.domains.map((d) => ({
     </section>
 
     <!-- Tips de preparación -->
-    <section class="border-base-800 bg-base-900/40 mt-12 rounded-xl border p-5">
-      <h3
-        class="text-base-100 flex items-center gap-2 font-mono text-sm font-semibold"
-      >
-        <Icon name="lightbulb" size={17} class="text-[color:var(--accent)]" />
+    <section class="border-base-700 bg-base-900 mt-12 rounded-lg border p-5">
+      <h3 class="text-base-100 flex items-center gap-2 text-sm">
+        <Icon name="lightbulb" size={17} class="text-base-300" />
         Consejos estratégicos para el examen
       </h3>
       <ul class="mt-3.5 space-y-2.5">
@@ -237,7 +232,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
 
     <!-- Qué vas a poder hacer -->
     <section class="mt-12">
-      <h2 class="text-base-50 text-xl font-semibold">Qué vas a poder hacer</h2>
+      <h2 class="text-base-50 text-xl">Qué vas a poder hacer</h2>
       <p class="text-base-400 mt-1 text-sm">
         Lo que valida la certificación una vez que la tenés.
       </p>
@@ -245,7 +240,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
         {
           cert.outcomes.map((o) => (
             <li class="text-base-200 flex items-start gap-2.5 text-sm">
-              <span class="mt-0.5 shrink-0" style="color: var(--accent)">
+              <span class="text-base-400 mt-0.5 shrink-0">
                 <Icon name="check" size={16} />
               </span>
               {o}
@@ -257,7 +252,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
 
     <!-- Dominios con Mapeo a Labs -->
     <section class="mt-12">
-      <h2 class="text-base-50 text-xl font-semibold">Dominios del examen</h2>
+      <h2 class="text-base-50 text-xl">Dominios del examen</h2>
       <p class="text-base-400 mt-1 text-sm">
         Cada área ponderada. Completá los labs sugeridos para dominar cada
         dominio práctico.
@@ -265,7 +260,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
       <ul class="mt-5 space-y-6">
         {
           domainsWithLabs.map((d) => (
-            <li class="border-base-800/40 bg-base-900/10 rounded-xl border p-4 sm:p-5">
+            <li class="border-base-700/40 bg-base-900 rounded-lg border p-4 sm:p-5">
               <div class="flex items-baseline justify-between gap-3">
                 <span class="text-base-100 text-sm font-semibold">
                   {d.name}
@@ -275,7 +270,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
               <div class="bg-base-850 mt-2 h-1.5 w-full overflow-hidden rounded-full">
                 <div
                   class="h-full rounded-full"
-                  style={`width: ${d.weight}%; background-color: var(--accent);`}
+                  style={`width: ${d.weight}%; background-color: var(--color-base-50);`}
                 />
               </div>
 
@@ -309,9 +304,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
     {
       relatedPaths.length > 0 && (
         <section class="mt-12">
-          <h2 class="text-base-50 text-xl font-semibold">
-            Rutas de estudio sugeridas
-          </h2>
+          <h2 class="text-base-50 text-xl">Rutas de estudio sugeridas</h2>
           <p class="text-base-400 mt-1 text-sm">
             Caminos guiados para organizar tu preparación global.
           </p>
@@ -319,17 +312,17 @@ const domainsWithLabs = cert.domains.map((d) => ({
             {relatedPaths.map((p) => (
               <a
                 href={`/rutas/${p.slug}/`}
-                class="card group flex items-center gap-3 p-4 hover:-translate-y-0.5"
+                class="card group flex items-center gap-3 p-4"
                 style={`--accent: ${p.accent}`}
               >
                 <span
-                  class="flex h-9 w-9 items-center justify-center rounded-md border"
-                  style="border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent)"
+                  class="border-base-700 flex h-9 w-9 items-center justify-center rounded-md border"
+                  style="color: var(--accent)"
                 >
                   <Icon name={p.icon} size={18} />
                 </span>
                 <span class="flex-1">
-                  <span class="text-base-50 block text-sm font-medium group-hover:text-[color:var(--accent)]">
+                  <span class="text-base-50 block text-sm font-medium">
                     {p.title}
                   </span>
                   <span class="text-base-400 block font-mono text-xs">
@@ -345,7 +338,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
 
     <!-- Examen de práctica -->
     <section class="mt-14">
-      <h2 class="text-base-50 text-xl font-semibold">Examen de práctica</h2>
+      <h2 class="text-base-50 text-xl">Examen de práctica</h2>
       <p class="text-base-400 mt-1 text-sm">
         Respondé las preguntas simuladas y evaluá tu nivel. Cada respuesta tiene
         feedback inmediato.

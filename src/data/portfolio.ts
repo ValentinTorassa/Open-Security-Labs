@@ -33,7 +33,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: "Muestra criterio defensivo. No es tirar herramientas: es entender qué puede fallar, cuánto importa y qué control baja el riesgo.",
     level: "intermediate",
     timebox: "1 semana",
-    accent: "#ff7b72",
+    accent: "#ff6166",
     icon: "target",
     relatedPaths: ["ciberseguridad", "backend-arquitectura"],
     labIds: [
@@ -75,7 +75,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: "Para backend, seguridad se ve en decisiones concretas: endpoints, permisos, tests, logs y fallos bien contenidos.",
     level: "intermediate",
     timebox: "1-2 semanas",
-    accent: "#bc8cff",
+    accent: "#bf7af0",
     icon: "lock",
     relatedPaths: ["backend-arquitectura", "ciberseguridad"],
     labIds: [
@@ -118,7 +118,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: "Sirve para mostrar criterio de producción sin necesitar una infraestructura grande ni gastar plata de más.",
     level: "intermediate",
     timebox: "1 semana",
-    accent: "#58a6ff",
+    accent: "#52a8ff",
     icon: "gauge",
     relatedPaths: ["cloud-produccion", "redes-internet"],
     labIds: [
@@ -161,7 +161,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: "Es un proyecto simple pero potente: demuestra que entendés el sistema operativo y podés explicar cada control.",
     level: "beginner",
     timebox: "2-4 tardes",
-    accent: "#56d364",
+    accent: "#62c073",
     icon: "list-checks",
     relatedPaths: ["linux-real", "ciberseguridad"],
     labIds: [
@@ -203,7 +203,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: "Muestra seguridad aplicada al flujo real de desarrollo: prevención, feedback temprano y límites de permisos.",
     level: "intermediate",
     timebox: "1 semana",
-    accent: "#e3b341",
+    accent: "#f2a20d",
     icon: "git-branch",
     relatedPaths: ["devsecops-agentes", "backend-arquitectura"],
     labIds: [
@@ -245,7 +245,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: "Detección es la mitad del trabajo defensivo que casi nadie muestra: probás que entendés qué rastros deja cada acción y cómo separar señal de ruido.",
     level: "intermediate",
     timebox: "1 semana",
-    accent: "#f778ba",
+    accent: "#f75f8f",
     icon: "shield",
     relatedPaths: ["linux-real", "devsecops-agentes"],
     labIds: [
@@ -287,7 +287,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: "Cada vez más equipos usan agentes. El diferencial es mostrar que pensás en permisos, auditoría y límites operativos.",
     level: "advanced",
     timebox: "1-2 semanas",
-    accent: "#39c5cf",
+    accent: "#0ac7b4",
     icon: "alert-triangle",
     relatedPaths: ["devsecops-agentes", "ciberseguridad"],
     labIds: [

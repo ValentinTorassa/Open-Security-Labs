@@ -26,31 +26,31 @@ function hexToRgb(hex: string): [number, number, number] {
 const route = await OGImageRoute({
   pages,
   getImageOptions: (_id, page: (typeof pages)[string]) => {
-    const accent = getPath(page.path)?.accent ?? "#56d364";
+    const accent = getPath(page.path)?.accent ?? "#62c073";
     return {
       title: page.title,
       description: page.description,
       logo: { path: "./public/vt-youtube.jpg", size: [72] },
       bgGradient: [
-        [7, 9, 10],
-        [15, 20, 23],
+        [0, 0, 0],
+        [10, 10, 10],
       ],
-      border: { color: hexToRgb(accent), width: 8, side: "block-end" },
+      border: { color: hexToRgb(accent), width: 6, side: "block-end" },
       padding: 70,
       font: {
         title: {
-          color: [241, 245, 246],
+          color: [255, 255, 255],
           size: 64,
-          weight: "Bold",
-          families: ["JetBrains Mono"],
+          weight: "SemiBold",
+          families: ["Geist"],
         },
-        description: { color: [138, 154, 163], size: 32, families: ["Inter"] },
+        description: { color: [161, 161, 161], size: 32, families: ["Geist"] },
       },
       // Fuentes vendoreadas: sin fetch de red en build (determinismo y
       // sin dependencia de terceros).
       fonts: [
-        "./src/assets/og-fonts/jetbrains-mono-latin-700-normal.ttf",
-        "./src/assets/og-fonts/inter-latin-400-normal.ttf",
+        "./src/assets/og-fonts/geist-600-normal.ttf",
+        "./src/assets/og-fonts/geist-400-normal.ttf",
       ],
     };
   },

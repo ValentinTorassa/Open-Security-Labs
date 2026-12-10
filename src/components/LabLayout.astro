@@ -17,7 +17,7 @@ interface Props {
 const { lab } = Astro.props;
 const { data } = lab;
 const path = getPath(data.path);
-const accent = path?.accent ?? "#56d364";
+const accent = path?.accent ?? "#62c073";
 // Lista de espera del libro; el ref dice desde qué capítulo llegó cada alta.
 const libroUrl = data.capituloLibro
   ? `https://vtsecurity.com.ar/libro?ref=labs-cap${data.capituloLibro}`
@@ -32,14 +32,13 @@ const route = routeNeighbors(allLabs, lab);
 <article class="py-10" style={`--accent: ${accent}`}>
   <!-- Breadcrumb -->
   <nav class="text-base-400 mb-6 font-mono text-xs" aria-label="Migas de pan">
-    <a href="/labs/" class="hover:text-term-green">labs</a>
+    <a href="/labs/" class="hover:text-base-50">labs</a>
     <span class="text-base-500 mx-1.5" aria-hidden="true">/</span>
     {
       path && (
         <a
           href={`/rutas/${path.slug}/`}
-          class="hover:text-[color:var(--accent)]"
-          style="color: var(--accent)"
+          class="text-base-200 hover:text-base-50"
         >
           {path.slug}
         </a>
@@ -48,21 +47,26 @@ const route = routeNeighbors(allLabs, lab);
   </nav>
 
   <!-- Header -->
-  <header class="border-base-800 mb-8 border-b pb-8">
+  <header class="border-base-700 mb-8 border-b pb-8">
     <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
       <span
-        class="rounded border px-2 py-0.5"
-        style="border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent)"
+        class="border-base-700 text-base-100 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5"
       >
+        <span
+          class="h-1.5 w-1.5 rounded-full"
+          style="background: var(--accent)"
+          aria-hidden="true"></span>
         {path?.title ?? data.path}
       </span>
-      <span class="border-base-700 text-base-400 rounded border px-2 py-0.5">
+      <span
+        class="border-base-700 text-base-400 rounded-full border px-2.5 py-0.5"
+      >
         <LabLevel level={data.level} />
       </span>
       <span class="text-base-400">· {data.estimatedMinutes} min</span>
     </div>
 
-    <h1 class="text-base-50 mt-4 text-3xl leading-tight font-bold sm:text-4xl">
+    <h1 class="text-base-50 mt-4 text-3xl leading-tight sm:text-4xl">
       {data.title}
     </h1>
     <p class="text-base-300 mt-3 text-lg leading-relaxed">{data.description}</p>
@@ -72,8 +76,7 @@ const route = routeNeighbors(allLabs, lab);
           href={data.nota}
           target="_blank"
           rel="noopener"
-          class="mt-3 inline-block font-mono text-sm hover:underline"
-          style="color: var(--accent)"
+          class="link mt-3 inline-block text-sm"
         >
           Leelo como nota en el blog →
         </a>
@@ -85,8 +88,7 @@ const route = routeNeighbors(allLabs, lab);
           href={libroUrl}
           target="_blank"
           rel="noopener"
-          class="mt-3 block font-mono text-sm hover:underline"
-          style="color: var(--accent)"
+          class="link mt-3 block w-fit text-sm"
         >
           Está en el capítulo {data.capituloLibro} del libro «No podés defender
           lo que no entendés»: sumate a la lista de espera →
@@ -121,14 +123,10 @@ const route = routeNeighbors(allLabs, lab);
 
   {
     (route.prev || route.next) && (
-      <nav class="border-base-800 mt-10 border-t pt-6" aria-label="En la ruta">
+      <nav class="border-base-700 mt-10 border-t pt-6" aria-label="En la ruta">
         <p class="text-base-500 mb-3 font-mono text-xs">
           Lab {route.position} de {route.total} en{" "}
-          <a
-            href={`/rutas/${data.path}/`}
-            class="hover:underline"
-            style="color: var(--accent)"
-          >
+          <a href={`/rutas/${data.path}/`} class="link">
             {path?.title ?? data.path}
           </a>
         </p>
@@ -137,12 +135,12 @@ const route = routeNeighbors(allLabs, lab);
             <a
               href={`/labs/${route.prev.id}/`}
               rel="prev"
-              class="card group flex flex-col p-4 hover:-translate-y-0.5"
+              class="card group flex flex-col p-4"
             >
               <span class="text-base-500 font-mono text-xs">
                 ← Anterior en la ruta
               </span>
-              <span class="text-base-100 mt-1 font-semibold group-hover:text-[color:var(--accent)]">
+              <span class="text-base-100 mt-1 font-semibold">
                 {route.prev.data.title}
               </span>
             </a>
@@ -153,12 +151,12 @@ const route = routeNeighbors(allLabs, lab);
             <a
               href={`/labs/${route.next.id}/`}
               rel="next"
-              class="card group flex flex-col p-4 text-right hover:-translate-y-0.5 sm:col-start-2"
+              class="card group flex flex-col p-4 text-right sm:col-start-2"
             >
               <span class="text-base-500 font-mono text-xs">
                 Siguiente en la ruta →
               </span>
-              <span class="text-base-100 mt-1 font-semibold group-hover:text-[color:var(--accent)]">
+              <span class="text-base-100 mt-1 font-semibold">
                 {route.next.data.title}
               </span>
             </a>
@@ -170,7 +168,7 @@ const route = routeNeighbors(allLabs, lab);
 
   <!-- Pie del lab -->
   <footer
-    class="border-base-700 bg-base-850/50 text-base-300 mt-12 rounded-xl border p-5 text-sm"
+    class="border-base-700 text-base-300 mt-12 rounded-lg border p-5 text-sm"
   >
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="text-base-400 font-mono text-xs">¿Hiciste el lab?</p>
@@ -187,9 +185,8 @@ const route = routeNeighbors(allLabs, lab);
     <p class="mt-3">
       Si querés, guardá lo que hiciste (comandos, notas, un repo) para volver
       después. Y si encontrás un error o querés mejorar este lab,
-      <a href="/contribuir/" class="text-term-green hover:underline"
-        >contribuí al repo</a
-      >. El progreso se guarda solo en tu navegador.
+      <a href="/contribuir/" class="link">contribuí al repo</a>. El progreso se
+      guarda solo en tu navegador.
     </p>
   </footer>
 </article>
@@ -228,10 +225,10 @@ const route = routeNeighbors(allLabs, lab);
     // Position differently based on wrapper type
     if (wrapper === pre) {
       // Standard markdown code block
-      btn.classList.add("top-2", "bg-base-800/80", "hover:bg-base-700");
+      btn.classList.add("top-2", "bg-base-800", "hover:bg-base-700");
     } else {
       // TerminalBlock (place button in the header area)
-      btn.classList.add("top-1.5", "bg-base-800/80", "hover:bg-base-700");
+      btn.classList.add("top-1.5", "bg-base-800", "hover:bg-base-700");
     }
 
     btn.setAttribute("aria-label", "Copiar código");

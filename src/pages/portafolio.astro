@@ -61,27 +61,12 @@ const portfolioJsonLd = {
   jsonLd={portfolioJsonLd}
 >
   <section class="py-10">
-    <div
-      class="border-base-700 bg-base-950 relative overflow-hidden rounded-[1.75rem] border p-6 sm:p-8 lg:p-10"
-    >
-      <div
-        class="pointer-events-none absolute inset-0 opacity-70"
-        style="background: radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--color-term-green) 18%, transparent), transparent 30%), radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--color-term-blue) 16%, transparent), transparent 28%), linear-gradient(135deg, color-mix(in srgb, var(--color-base-850) 78%, transparent), transparent 58%);"
-        aria-hidden="true"
-      >
-      </div>
-      <div
-        class="pointer-events-none absolute inset-0 opacity-[0.18]"
-        style="background-image: linear-gradient(to right, var(--color-base-600) 1px, transparent 1px), linear-gradient(to bottom, var(--color-base-600) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(circle at 50% 20%, #000, transparent 72%); -webkit-mask-image: radial-gradient(circle at 50% 20%, #000, transparent 72%);"
-        aria-hidden="true"
-      >
-      </div>
-
+    <div class="border-base-700 rounded-lg border p-6 sm:p-8 lg:p-10">
       <div class="relative grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-end">
         <div>
           <p class="rule-label">Portafolio técnico</p>
           <h1
-            class="text-base-50 mt-3 max-w-4xl font-mono text-4xl leading-tight font-extrabold tracking-[-0.04em] sm:text-5xl"
+            class="text-base-50 mt-3 max-w-4xl text-4xl leading-tight sm:text-5xl"
           >
             Construí evidencia, no una lista de herramientas.
           </h1>
@@ -95,24 +80,22 @@ const portfolioJsonLd = {
             href={BLOG_NOTE}
             target="_blank"
             rel="noopener"
-            class="text-term-green mt-4 inline-block font-mono text-sm hover:underline"
+            class="link mt-4 inline-block text-sm"
           >
             Leelo como nota en el blog →
           </a>
         </div>
 
-        <div
-          class="border-base-700 bg-base-900/75 rounded-2xl border p-5 shadow-[0_24px_70px_rgba(0,0,0,0.25)] backdrop-blur"
-        >
+        <div class="border-base-700 rounded-lg border p-5">
           <p class="text-base-500 font-mono text-xs">portfolio.manifest</p>
           <div class="mt-4 space-y-3 font-mono text-sm">
             <div class="flex items-center justify-between gap-4">
               <span class="text-base-400">briefs</span>
-              <span class="text-term-green">{portfolioProjects.length}</span>
+              <span class="text-base-50">{portfolioProjects.length}</span>
             </div>
             <div class="flex items-center justify-between gap-4">
               <span class="text-base-400">hechos</span>
-              <span class="text-term-green"
+              <span class="text-base-50"
                 ><span data-briefs-done>0</span>/{
                   portfolioProjects.length
                 }</span
@@ -120,14 +103,14 @@ const portfolioJsonLd = {
             </div>
             <div class="flex items-center justify-between gap-4">
               <span class="text-base-400">evidencia</span>
-              <span class="text-term-amber">repo/writeup/logs</span>
+              <span class="text-base-50">repo/writeup/logs</span>
             </div>
             <div class="flex items-center justify-between gap-4">
               <span class="text-base-400">scope</span>
-              <span class="text-term-blue">local/ficticio</span>
+              <span class="text-base-50">local/ficticio</span>
             </div>
           </div>
-          <div class="border-base-800 mt-5 border-t pt-4">
+          <div class="border-base-700 mt-5 border-t pt-4">
             <p class="text-base-300 text-sm leading-relaxed">
               Elegí uno, hacelo chico, documentá los límites y dejá algo que se
               pueda revisar sin una reunión de media hora.
@@ -148,7 +131,7 @@ const portfolioJsonLd = {
       portfolioProjects.map((project, index) => (
         <a
           href={`#${project.slug}`}
-          class="brief-link border-base-700 bg-base-900/70 text-base-300 flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs whitespace-nowrap transition-colors"
+          class="brief-link border-base-700 bg-base-900 text-base-300 flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs whitespace-nowrap transition-colors"
           style={`--accent: ${project.accent}`}
         >
           <span style="color: var(--accent)">
@@ -168,7 +151,7 @@ const portfolioJsonLd = {
   <section class="grid gap-6 pb-12 lg:grid-cols-[17rem_1fr]">
     <aside class="hidden lg:block">
       <div
-        class="border-base-800 bg-base-900/80 sticky top-24 rounded-2xl border p-4 backdrop-blur"
+        class="border-base-700 bg-base-900 sticky top-24 rounded-lg border p-4 backdrop-blur"
       >
         <p class="text-base-500 font-mono text-xs">// mapa del roadmap</p>
         <nav
@@ -180,14 +163,14 @@ const portfolioJsonLd = {
             portfolioProjects.map((project, index) => (
               <a
                 href={`#${project.slug}`}
-                class="brief-link group hover:bg-base-850/70 flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors"
+                class="brief-link group hover:bg-base-900 flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors"
                 style={`--accent: ${project.accent}`}
               >
                 <span class="font-mono text-xs" style="color: var(--accent)">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span class="min-w-0 flex-1">
-                  <span class="text-base-200 block truncate text-sm transition-colors group-hover:text-[color:var(--accent)]">
+                  <span class="text-base-200 block truncate text-sm transition-colors">
                     {project.title}
                   </span>
                   <span class="text-base-500 block truncate font-mono text-[0.68rem]">
@@ -211,20 +194,15 @@ const portfolioJsonLd = {
         portfolioProjects.map((project, index) => (
           <article
             id={project.slug}
-            class="border-base-700 bg-base-900/65 relative scroll-mt-24 overflow-hidden rounded-[1.35rem] border"
+            class="border-base-700 scroll-mt-24 rounded-lg border"
             style={`--accent: ${project.accent}`}
           >
-            <div
-              class="absolute inset-y-0 left-0 w-1"
-              style="background: var(--accent)"
-              aria-hidden="true"
-            />
             <div class="p-5 sm:p-6 lg:p-7">
               <header class="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-start">
                 <div class="flex gap-4">
                   <span
-                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
-                    style="border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent)"
+                    class="border-base-700 flex h-12 w-12 shrink-0 items-center justify-center rounded-md border"
+                    style="color: var(--accent)"
                   >
                     <Icon name={project.icon} size={23} strokeWidth={1.6} />
                   </span>
@@ -236,9 +214,7 @@ const portfolioJsonLd = {
                       <span class="text-base-600">/</span>
                       <span class="text-base-400">{project.role}</span>
                     </div>
-                    <h2 class="text-base-50 mt-2 text-2xl font-bold tracking-tight">
-                      {project.title}
-                    </h2>
+                    <h2 class="text-base-50 mt-2 text-2xl">{project.title}</h2>
                     <p class="text-base-300 mt-2 max-w-3xl leading-relaxed">
                       {project.summary}
                     </p>
@@ -246,17 +222,17 @@ const portfolioJsonLd = {
                 </div>
 
                 <div class="flex flex-wrap gap-2 lg:justify-end">
-                  <span class="border-base-700 bg-base-850/70 text-base-300 rounded-full border px-3 py-1 font-mono text-[0.7rem]">
+                  <span class="border-base-700 bg-base-900 text-base-300 rounded-full border px-3 py-1 font-mono text-[0.7rem]">
                     <LabLevel level={project.level} />
                   </span>
-                  <span class="border-base-700 bg-base-850/70 text-base-300 rounded-full border px-3 py-1 font-mono text-[0.7rem]">
+                  <span class="border-base-700 bg-base-900 text-base-300 rounded-full border px-3 py-1 font-mono text-[0.7rem]">
                     {project.timebox}
                   </span>
                   <button
                     type="button"
                     data-brief-toggle={project.slug}
                     aria-pressed="false"
-                    class="border-base-700 bg-base-850/70 text-base-300 hover:border-term-green/50 hover:text-term-green cursor-pointer rounded-full border px-3 py-1 font-mono text-[0.7rem] transition-colors"
+                    class="border-base-700 bg-base-900 text-base-300 hover:border-base-500 hover:text-base-50 cursor-pointer rounded-full border px-3 py-1 font-mono text-[0.7rem] transition-colors"
                   >
                     <span data-brief-label>marcar hecho</span>
                   </button>
@@ -265,23 +241,15 @@ const portfolioJsonLd = {
 
               <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <div>
-                  <div class="border-base-800 bg-base-950/35 rounded-xl border p-4">
-                    <h3 class="text-base-100 font-mono text-sm font-semibold">
-                      Por qué sirve
-                    </h3>
+                  <div class="border-base-700 bg-base-950 rounded-lg border p-4">
+                    <h3 class="text-base-100 text-sm">Por qué sirve</h3>
                     <p class="text-base-400 mt-2 text-sm leading-relaxed">
                       {project.why}
                     </p>
                   </div>
 
-                  <div
-                    class="mt-4 rounded-xl border p-4"
-                    style="border-color: color-mix(in srgb, var(--accent) 30%, var(--color-base-800)); background: color-mix(in srgb, var(--accent) 6%, var(--color-base-950));"
-                  >
-                    <h3
-                      class="font-mono text-sm font-semibold"
-                      style="color: var(--accent)"
-                    >
+                  <div class="border-base-700 mt-4 rounded-lg border p-4">
+                    <h3 class="text-base-50 text-sm">
                       Cómo contarlo en 30 segundos
                     </h3>
                     <p class="text-base-300 mt-2 text-sm leading-relaxed">
@@ -290,15 +258,10 @@ const portfolioJsonLd = {
                   </div>
 
                   <div class="mt-5">
-                    <h3
-                      class="font-mono text-sm font-semibold"
-                      style="color: var(--accent)"
-                    >
-                      Qué construir
-                    </h3>
+                    <h3 class="text-base-50 text-sm">Qué construir</h3>
                     <ol class="mt-3 grid gap-2">
                       {project.build.map((item, itemIndex) => (
-                        <li class="border-base-800 bg-base-850/35 flex gap-3 rounded-lg border px-3 py-2.5 text-sm leading-relaxed">
+                        <li class="border-base-700 bg-base-900 flex gap-3 rounded-lg border px-3 py-2.5 text-sm leading-relaxed">
                           <span class="text-base-500 font-mono text-xs">
                             {String(itemIndex + 1).padStart(2, "0")}
                           </span>
@@ -310,13 +273,8 @@ const portfolioJsonLd = {
                 </div>
 
                 <div class="space-y-4">
-                  <div
-                    class="rounded-xl border p-4"
-                    style="border-color: color-mix(in srgb, var(--color-term-amber) 32%, var(--color-base-800)); background: color-mix(in srgb, var(--color-term-amber) 7%, var(--color-base-950));"
-                  >
-                    <h3 class="text-term-amber font-mono text-sm font-semibold">
-                      Evidencia
-                    </h3>
+                  <div class="border-base-700 rounded-lg border p-4">
+                    <h3 class="text-term-amber text-sm">Evidencia</h3>
                     <ul class="mt-3 space-y-2 text-sm leading-relaxed">
                       {project.evidence.map((item) => (
                         <li class="flex gap-2.5">
@@ -332,10 +290,8 @@ const portfolioJsonLd = {
                     </ul>
                   </div>
 
-                  <div class="border-base-800 bg-base-850/35 rounded-xl border p-4">
-                    <h3 class="text-base-100 font-mono text-sm font-semibold">
-                      Entregables
-                    </h3>
+                  <div class="border-base-700 bg-base-900 rounded-lg border p-4">
+                    <h3 class="text-base-100 text-sm">Entregables</h3>
                     <ul class="mt-3 space-y-2 text-sm leading-relaxed">
                       {project.deliverables.map((item) => (
                         <li class="flex gap-2.5">
@@ -350,10 +306,8 @@ const portfolioJsonLd = {
                 </div>
               </div>
 
-              <div class="border-base-800 mt-6 border-t pt-5">
-                <h3 class="text-base-100 font-mono text-sm font-semibold">
-                  Labs que te preparan
-                </h3>
+              <div class="border-base-700 mt-6 border-t pt-5">
+                <h3 class="text-base-100 text-sm">Labs que te preparan</h3>
                 <div class="mt-3 flex flex-wrap gap-2">
                   {project.labIds.map((id) => {
                     const lab = labById.get(id);
@@ -373,11 +327,9 @@ const portfolioJsonLd = {
                 </div>
               </div>
 
-              <div class="border-base-800 mt-6 grid gap-5 border-t pt-5 lg:grid-cols-[1fr_auto] lg:items-start">
+              <div class="border-base-700 mt-6 grid gap-5 border-t pt-5 lg:grid-cols-[1fr_auto] lg:items-start">
                 <div>
-                  <h3 class="text-base-100 font-mono text-sm font-semibold">
-                    Evitá
-                  </h3>
+                  <h3 class="text-base-100 text-sm">Evitá</h3>
                   <ul class="text-base-400 mt-3 grid gap-2 text-sm leading-relaxed md:grid-cols-3">
                     {project.avoid.map((item) => (
                       <li class="flex gap-2.5">
@@ -397,7 +349,7 @@ const portfolioJsonLd = {
                     return (
                       <a
                         href={`/rutas/${path.slug}/`}
-                        class="border-base-700 bg-base-800/50 text-base-300 hover:border-term-green/50 hover:text-term-green rounded border px-2.5 py-1 font-mono text-xs transition-colors"
+                        class="border-base-700 bg-base-800 text-base-300 hover:border-base-500 hover:text-base-50 rounded border px-2.5 py-1 font-mono text-xs transition-colors"
                       >
                         {path.short}
                       </a>
@@ -413,17 +365,9 @@ const portfolioJsonLd = {
   </section>
 
   <section class="pb-14">
-    <div
-      class="border-base-700 bg-base-950 relative overflow-hidden rounded-[1.35rem] border p-6 sm:p-8"
-    >
-      <div
-        class="absolute inset-x-0 top-0 h-px"
-        style="background: linear-gradient(90deg, transparent, var(--color-term-green), var(--color-term-blue), transparent);"
-        aria-hidden="true"
-      >
-      </div>
+    <div class="border-base-700 rounded-lg border p-6 sm:p-8">
       <p class="rule-label">Presentación</p>
-      <h2 class="text-base-50 mt-3 font-mono text-2xl font-bold">
+      <h2 class="text-base-50 mt-3 text-2xl">
         Cómo hacer que el repo hable por vos
       </h2>
       <p class="text-base-300 mt-3 max-w-2xl leading-relaxed">
@@ -434,11 +378,11 @@ const portfolioJsonLd = {
       <div class="mt-6 grid gap-4 md:grid-cols-3">
         {
           presentationChecklist.map((item, index) => (
-            <div class="border-base-800 bg-base-900/55 rounded-xl border p-4">
-              <p class="text-term-green font-mono text-xs">
+            <div class="border-base-700 bg-base-900 rounded-lg border p-4">
+              <p class="text-base-500 font-mono text-xs">
                 {String(index + 1).padStart(2, "0")}
               </p>
-              <h3 class="text-base-100 mt-2 font-semibold">{item.title}</h3>
+              <h3 class="text-base-100 mt-2">{item.title}</h3>
               <p class="text-base-400 mt-2 text-sm leading-relaxed">
                 {item.body}
               </p>
@@ -448,12 +392,12 @@ const portfolioJsonLd = {
       </div>
 
       <div
-        class="border-base-800 mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border-t pt-6"
+        class="border-base-700 mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border-t pt-6"
       >
         <a href="/labs/" class="btn-primary">
-          <span class="opacity-60">$</span> practicar con los labs
+          Practicar con los labs <span aria-hidden="true">→</span>
         </a>
-        <a href="/perfil/" class="btn-ghost">ver tu progreso</a>
+        <a href="/perfil/" class="btn-ghost">Ver tu progreso</a>
         <p class="text-base-500 font-mono text-xs">
           Marcá los briefs que termines: el progreso queda en tu navegador, sin
           login.
@@ -465,8 +409,8 @@ const portfolioJsonLd = {
 
 <style>
   .brief-link[data-active] {
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--color-base-900);
+    border-color: var(--color-base-600);
   }
 </style>
 
