@@ -22,20 +22,15 @@ const nav = [
   { href: "/contribuir/", label: "Contribuir" },
   { href: "/about/", label: "Acerca" },
 ];
+import Logo from "./Logo.astro";
 ---
 
 <footer class="border-base-700 mt-28 border-t">
   <div class="mx-auto max-w-6xl px-5 py-12 sm:px-6">
     <div class="flex flex-col gap-10 sm:flex-row sm:justify-between">
       <div class="max-w-sm">
-        <div class="flex items-center gap-3">
-          <img
-            src="/penguin-icon.png"
-            alt="Open Security Labs"
-            width="36"
-            height="36"
-            class="border-base-700 bg-base-900 h-9 w-9 rounded-md border"
-          />
+        <div class="flex items-center gap-2.5">
+          <Logo size={24} class="text-base-50 shrink-0" />
           <span class="text-base-50 text-sm font-medium"
             >Open Security Labs</span
           >

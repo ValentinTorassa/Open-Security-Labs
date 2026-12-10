@@ -1,6 +1,5 @@
 ---
 import type { LearningPath } from "../data/paths";
-import Icon from "./Icon.astro";
 
 interface Props {
   path: LearningPath;
@@ -18,56 +17,34 @@ const { path, labCount, labIds = [] } = Astro.props;
   data-path-card
   data-path-slug={path.slug}
 >
-  <div class="flex items-center justify-between gap-3">
-    <span
-      class="border-base-700 flex h-10 w-10 items-center justify-center rounded-md border"
-      style="color: var(--accent)"
-    >
-      <Icon name={path.icon} size={19} strokeWidth={1.5} />
+  <div
+    class="text-base-400 flex items-center justify-between gap-3 font-mono text-xs"
+  >
+    <span class="flex items-center gap-2">
+      <span
+        class="h-1.5 w-1.5 rounded-full"
+        style="background: var(--accent)"
+        aria-hidden="true"></span>
+      Ruta {String(path.order).padStart(2, "0")}
     </span>
-    <span class="text-base-400 flex items-center gap-2 font-mono text-xs">
-      <span>Ruta {String(path.order).padStart(2, "0")}</span>
-      {
-        typeof labCount === "number" && (
-          <>
-            <span class="text-base-600">·</span>
-            <span>
-              {labCount} {labCount === 1 ? "lab" : "labs"}
-            </span>
-          </>
-        )
-      }
-    </span>
+    {
+      typeof labCount === "number" && (
+        <span>
+          {labCount} {labCount === 1 ? "lab" : "labs"}
+        </span>
+      )
+    }
   </div>
 
-  <h3 class="text-base-50 mt-4 text-lg transition-colors">
+  <h3 class="text-base-50 mt-5 text-lg">
     {path.title}
   </h3>
 
   <p class="text-base-300 mt-1.5 text-sm leading-relaxed">{path.tagline}</p>
 
-  <div class="mt-4 flex flex-wrap gap-1.5">
-    {
-      path.focus
-        .slice(0, 4)
-        .map((f) => (
-          <span class="border-base-700 text-base-400 rounded-full border px-2 py-0.5 font-mono text-[0.68rem]">
-            {f}
-          </span>
-        ))
-    }
-  </div>
-
-  <div
-    class="border-base-700 mt-4 flex items-center gap-2 border-t pt-3 font-mono text-xs"
-  >
-    <span class="text-base-500">$</span>
-    <span class="text-base-400 truncate">{path.command}</span>
-    <span
-      class="text-base-500 group-hover:text-base-50 ml-auto transition-[color,transform] group-hover:translate-x-0.5"
-      aria-hidden="true">→</span
-    >
-  </div>
+  <p class="text-base-500 mt-4 flex-1 text-sm leading-relaxed">
+    {path.focus.slice(0, 4).join(" · ")}
+  </p>
 
   {
     labIds.length > 0 && (

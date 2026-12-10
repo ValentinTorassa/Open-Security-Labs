@@ -16,6 +16,7 @@ const links: { href: string; label: string; icon: IconName }[] = [
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path.startsWith(href);
+import Logo from "./Logo.astro";
 ---
 
 <header
@@ -29,13 +30,7 @@ const isActive = (href: string) =>
       class="group flex shrink-0 items-center gap-2.5"
       aria-label="Open Security Labs by VT Security - inicio"
     >
-      <img
-        src="/penguin-icon.png"
-        alt=""
-        width="28"
-        height="28"
-        class="border-base-700 group-hover:border-base-500 bg-base-900 h-7 w-7 rounded-md border transition-colors"
-      />
+      <Logo size={24} class="text-base-50 shrink-0" />
       <span class="flex items-baseline gap-1.5">
         <span class="text-base-50 text-sm font-semibold tracking-tight"
           >Open Security</span
@@ -179,13 +174,7 @@ const isActive = (href: string) =>
 >
   <div class="flex items-center justify-between">
     <a href="/" class="flex items-center gap-2.5">
-      <img
-        src="/penguin-icon.png"
-        alt=""
-        width="28"
-        height="28"
-        class="border-base-700 bg-base-800 h-7 w-7 rounded-md border"
-      />
+      <Logo size={24} class="text-base-50 shrink-0" />
       <span class="text-base-50 text-sm font-medium tracking-tight"
         >Open Security</span
       >

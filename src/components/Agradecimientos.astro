@@ -7,9 +7,8 @@ const totalCommits = acks.reduce((n, c) => n + c.commits, 0);
 
 <section id="agradecimientos" class="scroll-mt-20 pt-24">
   <div class="mb-10 max-w-2xl">
-    <p class="section-label"><span>06</span> Colaboradores</p>
-    <h2 class="text-3xl sm:text-4xl">Gente que construyó esto</h2>
-    <p class="text-base-300 mt-4 text-base leading-relaxed">
+    <h2 class="text-3xl">Gente que construyó esto</h2>
+    <p class="text-base-300 mt-3 leading-relaxed">
       Open Security Labs es open source y existe gracias a quienes escriben
       labs, corrigen errores y mejoran el material. {acks.length}{" "}
       {acks.length === 1 ? "persona" : "personas"} y {totalCommits} commits hasta
@@ -17,15 +16,15 @@ const totalCommits = acks.reduce((n, c) => n + c.commits, 0);
     </p>
   </div>
 
-  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
     {
       acks.map((c) => (
-        <li>
+        <li class="border-base-700 border-t">
           <a
             href={profileUrl(c.github)}
             target="_blank"
             rel="noopener noreferrer"
-            class="card group flex items-center gap-4 p-4"
+            class="group flex items-center gap-4 py-3.5"
           >
             <img
               src={avatarUrl(c.github, 64)}
@@ -37,7 +36,9 @@ const totalCommits = acks.reduce((n, c) => n + c.commits, 0);
               class="border-base-700 h-10 w-10 flex-none rounded-full border bg-black"
             />
             <div class="min-w-0">
-              <p class="text-base-50 truncate text-sm font-medium">{c.name}</p>
+              <p class="text-base-50 truncate text-sm font-medium underline-offset-4 group-hover:underline">
+                {c.name}
+              </p>
               <p class="text-base-400 truncate text-xs">{c.role}</p>
             </div>
           </a>
@@ -46,11 +47,8 @@ const totalCommits = acks.reduce((n, c) => n + c.commits, 0);
     }
   </ul>
 
-  <p class="text-base-500 mt-6 font-mono text-xs">
-    <a
-      href="/contribuir/#agradecimientos"
-      class="hover:text-base-50 underline underline-offset-4 transition-colors"
-    >
+  <p class="border-base-700 border-t pt-5 text-sm">
+    <a href="/contribuir/#agradecimientos" class="link">
       Ver lista completa y cómo sumarte →
     </a>
   </p>

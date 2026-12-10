@@ -2,12 +2,12 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Icon from "../components/Icon.astro";
 import PathCard from "../components/PathCard.astro";
-import CertCard from "../components/CertCard.astro";
+import CredentialBadge from "../components/CredentialBadge.astro";
 import Agradecimientos from "../components/Agradecimientos.astro";
 import { paths } from "../data/paths";
 import { portfolioProjects } from "../data/portfolio";
+import { getCertBadge } from "../data/cert-badges";
 import { REPO_URL } from "../data/site";
 import { sortLabs } from "../data/labs";
 import vtAvatar from "../assets/community/vt-avatar.png";
@@ -44,76 +44,41 @@ const quickStarts = [
   },
 ];
 
-// Pasos del método. El último, la evidencia, es el único con color.
 const method = [
   {
-    icon: "file-text" as const,
-    step: "01",
     title: "Leés",
     body: "La lección explica el mecanismo de fondo, no recetas para copiar y pegar.",
-    evidence: false,
   },
   {
-    icon: "terminal" as const,
-    step: "02",
     title: "Corrés comandos",
     body: "En tu propia máquina, Linux o WSL. Rompés cosas en un entorno seguro.",
-    evidence: false,
   },
   {
-    icon: "flag" as const,
-    step: "03",
     title: "Completás el reto",
     body: "Un enunciado final que te obliga a aplicar lo que entendiste, no a repetir.",
-    evidence: false,
   },
   {
-    icon: "check" as const,
-    step: "04",
     title: "Dejás evidencia",
     body: "Comandos, writeups, diagramas, screenshots, repos. La prueba de que lo hiciste.",
-    evidence: true,
   },
 ];
 
 const audience = [
   {
-    icon: "lightbulb" as const,
     title: "Estudiantes y juniors",
     body: "Entrando a ciberseguridad o IT, sin promesas de bootcamp ni atajos.",
   },
   {
-    icon: "git-branch" as const,
     title: "Programadores y backend devs",
     body: "Que quieren entender por qué algo falla en producción y no solo en localhost.",
   },
   {
-    icon: "server" as const,
     title: "Gente de infra, DevOps y cloud",
     body: "Que quiere dejar de tratar la nube como magia y saber qué pasa por debajo.",
   },
   {
-    icon: "bug" as const,
     title: "Curiosos del bajo nivel",
     body: "Que prefieren entender el mecanismo antes que coleccionar herramientas.",
-  },
-];
-
-const trust = [
-  {
-    icon: "git-branch" as const,
-    title: "Open source",
-    body: "El contenido y el código se pueden revisar, discutir y mejorar por Pull Request.",
-  },
-  {
-    icon: "lock" as const,
-    title: "Sin cuenta",
-    body: "Tu progreso vive en tu navegador. No hay login, backend ni tracking de usuario.",
-  },
-  {
-    icon: "lightbulb" as const,
-    title: "Entender de verdad",
-    body: "Labs para entender qué pasa por debajo: procesos, red, permisos, HTTP, IAM y logs.",
   },
 ];
 
@@ -122,162 +87,140 @@ const discord = "https://discord.com/invite/z6cr5JF6bJ";
 ---
 
 <BaseLayout title="Open Security Labs" width="wide">
-  <!-- Cuadrícula tenue detrás del hero (decorativa). -->
-  <div
-    class="bg-grid pointer-events-none fixed inset-0 -z-10"
-    style="mask-image:radial-gradient(ellipse 75% 55% at 50% 0%, #000 15%, transparent 72%); -webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 0%, #000 15%, transparent 72%);"
-    aria-hidden="true"
-  >
-  </div>
-
   <!-- ===================== HERO ===================== -->
-  <div class="hero-frame mt-5 sm:mt-8">
-    <section id="top" class="grid lg:grid-cols-[1.04fr_0.96fr]">
-      <div class="px-5 py-8 sm:px-8 sm:py-10 lg:py-11">
-        <h1
-          class="text-[2.5rem] leading-[1.03] sm:text-6xl lg:text-[3.6rem] lg:leading-[1.02] lg:whitespace-nowrap"
-        >
-          Aprendé sistemas<br /><span class="text-base-400">de verdad.</span>
-        </h1>
-
-        <p class="text-base-300 mt-6 max-w-lg text-lg leading-relaxed">
-          Labs prácticos de Linux, redes, backend, cloud y ciberseguridad. Leés,
-          corrés comandos en tu máquina y dejás <span class="text-base-50"
-            >evidencia</span
-          >. Sin hype, sin promesas de bootcamp.
-        </p>
-
-        <div class="mt-6 flex flex-wrap gap-2 font-mono text-[0.7rem]">
-          <span class="hero-token">open source</span>
-          <span class="hero-token">educational labs</span>
-          <span class="hero-token">systems-first</span>
-          <span class="hero-token">community-built</span>
-        </div>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={firstLabHref} class="btn-primary">
-            Empezar el primer lab <span aria-hidden="true">→</span>
-          </a>
-          <a href="#rutas" class="btn-ghost">Ver las rutas</a>
-        </div>
-
-        <div
-          class="text-base-400 mt-9 flex flex-wrap gap-x-7 gap-y-3 font-mono text-xs"
-        >
-          <span><span class="text-base-50">0{paths.length}</span> rutas</span>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-base-50 transition-colors"
-          >
-            <span class="text-base-50">100%</span> open source ↗
-          </a>
-          <span><span class="text-base-50">0</span> login · progreso local</span
-          >
-          <a
-            href="/perfil/"
-            data-global-progress
-            data-all-ids={allLabIds.join(",")}
-            class="hover:text-base-50 hidden transition-colors"
-          >
-            <span class="text-term-green" data-global-progress-text></span> tu progreso
-            →
-          </a>
-        </div>
-      </div>
-
-      <!-- Terminal: la segunda celda del marco. -->
-      <div
-        class="terminal-object border-base-700 flex flex-col border-t lg:border-t-0 lg:border-l"
+  <section
+    id="top"
+    class="grid items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-[1fr_0.95fr] lg:gap-14 lg:pt-20"
+  >
+    <div>
+      <h1
+        class="text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[3.75rem] lg:leading-[1.02] lg:whitespace-nowrap"
       >
-        <div
-          class="terminal-object__header border-base-700 flex items-center justify-between gap-4 border-b px-5 py-3"
+        Aprendé sistemas<br /><span class="text-base-400">de verdad.</span>
+      </h1>
+
+      <p class="text-base-300 mt-6 max-w-lg text-lg leading-relaxed">
+        Labs prácticos de Linux, redes, backend, cloud y ciberseguridad. Leés,
+        corrés comandos en tu máquina y dejás <span class="text-base-50"
+          >evidencia</span
+        >. Sin hype, sin promesas de bootcamp.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={firstLabHref} class="btn-primary">
+          Empezar el primer lab <span aria-hidden="true">→</span>
+        </a>
+        <a href="#rutas" class="btn-ghost">Ver las rutas</a>
+      </div>
+
+      <p class="text-base-400 mt-8 flex flex-wrap gap-x-2 gap-y-1 text-sm">
+        <span>{labs.length} labs en {paths.length} rutas</span>
+        <span class="text-base-600" aria-hidden="true">·</span>
+        <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-base-50 transition-colors"
         >
-          <span class="text-base-400 font-mono text-xs">open@labs: ~/rutas</span
-          >
-          <span
-            class="text-base-500 hidden font-mono text-[0.68rem] tracking-[0.12em] uppercase sm:inline"
-            >read → run → prove</span
-          >
+          código abierto ↗
+        </a>
+        <span class="text-base-600" aria-hidden="true">·</span>
+        <span>sin cuenta</span>
+        <a
+          href="/perfil/"
+          data-global-progress
+          data-all-ids={allLabIds.join(",")}
+          class="hover:text-base-50 hidden transition-colors"
+        >
+          <span class="text-base-600" aria-hidden="true">·</span>
+          <span class="text-term-green" data-global-progress-text></span> tu progreso
+          →
+        </a>
+      </p>
+    </div>
+
+    <!-- Terminal -->
+    <div
+      class="terminal-object border-base-700 overflow-hidden rounded-lg border"
+    >
+      <div class="terminal-object__header border-base-700 border-b px-5 py-3">
+        <span class="text-base-400 font-mono text-xs">open@labs: ~/rutas</span>
+      </div>
+      <div
+        class="terminal-object__body text-base-200 px-5 py-5 font-mono text-[12px] leading-[1.9] sm:text-[13px]"
+      >
+        <div>
+          <span class="text-term-green">open@labs</span><span
+            class="text-base-500">:~$</span
+          > whoami
+        </div>
+        <div class="text-base-300 pt-0.5 pb-2">
+          &gt; No podés defender sistemas que no entendés cómo funcionan.
+        </div>
+        <div>
+          <span class="text-term-green">open@labs</span><span
+            class="text-base-500">:~$</span
+          > ls rutas/
         </div>
         <div
-          class="terminal-object__body text-base-200 flex-1 px-5 py-5 font-mono text-[13px] leading-[1.9]"
+          class="text-term-blue grid grid-cols-[max-content_max-content] gap-x-4 pt-0.5 pb-2 sm:gap-x-10"
         >
-          <div>
-            <span class="text-term-green">open@labs</span><span
-              class="text-base-500">:~$</span
-            > whoami
-          </div>
-          <div class="text-base-300 pt-0.5 pb-2">
-            &gt; No podés defender sistemas que no entendés cómo funcionan.
-          </div>
-          <div>
-            <span class="text-term-green">open@labs</span><span
-              class="text-base-500">:~$</span
-            > ls rutas/
-          </div>
-          <div class="text-term-blue grid grid-cols-2 gap-x-3.5 pt-0.5 pb-2">
-            {
-              paths.map((p) => (
-                <a
-                  href={`/rutas/${p.slug}/`}
-                  class="hover:text-base-50 w-fit transition-colors hover:underline"
-                >
-                  {p.slug}/
-                </a>
-              ))
-            }
-          </div>
-          <div>
-            <span class="text-term-green">open@labs</span><span
-              class="text-base-500">:~$</span
-            > cat metodo.txt
-          </div>
-          <div class="text-base-300 pt-0.5 pb-2">
-            leés → corrés → completás el reto → <span class="text-term-amber"
-              >dejás evidencia</span
-            >
-          </div>
-          <div>
-            <span class="text-term-green">open@labs</span><span
-              class="text-base-500">:~$</span
-            > ./empezar.sh<span
-              class="bg-base-50 ml-0.5 inline-block h-4 w-2 [animation:vtBlink_1s_step-end_infinite] align-[-3px]"
-            ></span>
-          </div>
+          {
+            paths.map((p) => (
+              <a
+                href={`/rutas/${p.slug}/`}
+                class="hover:text-base-50 w-fit transition-colors hover:underline"
+              >
+                {p.slug}/
+              </a>
+            ))
+          }
+        </div>
+        <div>
+          <span class="text-term-green">open@labs</span><span
+            class="text-base-500">:~$</span
+          > cat metodo.txt
+        </div>
+        <div class="text-base-300 pt-0.5 pb-2">
+          leés → corrés → completás el reto → <span class="text-term-amber"
+            >dejás evidencia</span
+          >
+        </div>
+        <div>
+          <span class="text-term-green">open@labs</span><span
+            class="text-base-500">:~$</span
+          > ./empezar.sh<span
+            class="bg-base-50 ml-0.5 inline-block h-4 w-2 [animation:vtBlink_1s_step-end_infinite] align-[-3px]"
+          ></span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Entradas rápidas: la segunda fila del marco. -->
-    <section
-      id="empezar"
-      class="border-base-700 divide-base-700 grid scroll-mt-20 divide-y border-t md:grid-cols-3 md:divide-x md:divide-y-0"
-    >
-      {
-        quickStarts.map((item) => (
-          <a
-            href={item.href}
-            class="group hover:bg-base-900 p-5 transition-colors sm:px-8"
-          >
-            <span class="text-base-50 flex items-center justify-between gap-3 text-sm font-medium">
-              {item.label}
-              <span
-                class="text-base-500 group-hover:text-base-50 transition-[color,transform] group-hover:translate-x-0.5"
-                aria-hidden="true"
-              >
-                →
-              </span>
+  <!-- ===================== POR DÓNDE EMPEZAR ===================== -->
+  <section
+    id="empezar"
+    class="mt-14 grid scroll-mt-20 gap-x-10 md:grid-cols-3 lg:mt-20"
+  >
+    {
+      quickStarts.map((item) => (
+        <a href={item.href} class="group border-base-700 border-t py-5">
+          <span class="text-base-50 flex items-center justify-between gap-3 text-sm font-medium">
+            {item.label}
+            <span
+              class="text-base-500 group-hover:text-base-50 transition-[color,transform] group-hover:translate-x-0.5"
+              aria-hidden="true"
+            >
+              →
             </span>
-            <span class="text-base-400 mt-1.5 block text-sm leading-relaxed">
-              {item.body}
-            </span>
-          </a>
-        ))
-      }
-    </section>
-  </div>
+          </span>
+          <span class="text-base-400 mt-1.5 block text-sm leading-relaxed">
+            {item.body}
+          </span>
+        </a>
+      ))
+    }
+  </section>
 
   <!-- ===================== TU PROGRESO (solo para quien ya empezó) ======= -->
   <a
@@ -287,7 +230,7 @@ const discord = "https://discord.com/invite/z6cr5JF6bJ";
     class="card group mt-6 hidden items-center gap-5 p-5"
   >
     <div class="min-w-0 flex-1">
-      <p class="text-base-400 font-mono text-xs">Seguí donde lo dejaste</p>
+      <p class="text-base-400 text-xs">Seguí donde lo dejaste</p>
       <p class="text-base-100 mt-1 text-sm">
         Llevás <span class="text-term-green font-medium" data-resume-text
         ></span> del catálogo
@@ -316,77 +259,34 @@ const discord = "https://discord.com/invite/z6cr5JF6bJ";
     </span>
   </a>
 
-  <!-- ===================== CONFIANZA ===================== -->
-  <section id="confianza" class="pt-14">
-    <div class="grid gap-x-8 gap-y-6 sm:grid-cols-3">
-      {
-        trust.map((item) => (
-          <div class="border-base-700 border-t pt-5">
-            <span class="text-base-50 flex items-center gap-2.5 text-sm font-medium">
-              <Icon
-                name={item.icon}
-                size={17}
-                strokeWidth={1.6}
-                class="text-base-400 shrink-0"
-              />
-              {item.title}
-            </span>
-            <span class="text-base-400 mt-2 block text-sm leading-relaxed">
-              {item.body}
-            </span>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
   <!-- ===================== MÉTODO ===================== -->
   <section id="metodo" class="scroll-mt-20 pt-24">
     <div class="mb-10 max-w-2xl">
-      <p class="section-label"><span>01</span> Método</p>
-      <h2 class="text-3xl sm:text-4xl">Cómo funciona un lab</h2>
-      <p class="text-base-300 mt-4 text-base leading-relaxed">
-        Cada módulo es un lab práctico. No se aprende mirando: se aprende
-        rompiendo y arreglando en tu propia máquina.
+      <h2 class="text-3xl">Cómo funciona un lab</h2>
+      <p class="text-base-300 mt-3 leading-relaxed">
+        No se aprende mirando: se aprende rompiendo y arreglando en tu propia
+        máquina.
       </p>
     </div>
 
-    <div class="cells sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {
-        method.map((m) => (
-          <div class="p-6">
-            <div
-              class="mb-8 flex items-center justify-between"
-              style={m.evidence ? "color: var(--color-term-amber)" : ""}
-            >
-              <span
-                class:list={[
-                  "font-mono text-xs",
-                  !m.evidence && "text-base-500",
-                ]}
-              >
-                {m.step}
-              </span>
-              <span
-                class:list={["inline-flex", !m.evidence && "text-base-300"]}
-              >
-                <Icon name={m.icon} size={19} strokeWidth={1.5} />
-              </span>
-            </div>
-            <div class="text-base-50 mb-2 text-base font-medium">{m.title}</div>
-            <p class="text-base-400 text-sm leading-relaxed">{m.body}</p>
-          </div>
+        method.map((m, i) => (
+          <li class="border-base-700 border-t pt-5">
+            <span class="text-base-500 font-mono text-xs">{i + 1}</span>
+            <p class="text-base-50 mt-3 font-medium">{m.title}</p>
+            <p class="text-base-400 mt-1.5 text-sm leading-relaxed">{m.body}</p>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </section>
 
   <!-- ===================== RUTAS ===================== -->
   <section id="rutas" class="scroll-mt-20 pt-24">
     <div class="mb-10 max-w-2xl">
-      <p class="section-label"><span>02</span> Rutas</p>
-      <h2 class="text-3xl sm:text-4xl">Rutas de aprendizaje</h2>
-      <p class="text-base-300 mt-4 text-base leading-relaxed">
+      <h2 class="text-3xl">Rutas de aprendizaje</h2>
+      <p class="text-base-300 mt-3 leading-relaxed">
         Seis caminos que se cruzan. Empezá por donde te haga falta entender
         mejor.
       </p>
@@ -411,19 +311,59 @@ const discord = "https://discord.com/invite/z6cr5JF6bJ";
   <!-- ===================== CERTIFICACIONES ===================== -->
   <section id="certificaciones" class="scroll-mt-20 pt-24">
     <div class="mb-10 max-w-2xl">
-      <p class="section-label"><span>03</span> Certificaciones</p>
-      <h2 class="text-3xl sm:text-4xl">Certificaciones</h2>
-      <p class="text-base-300 mt-4 text-base leading-relaxed">
+      <h2 class="text-3xl">Certificaciones</h2>
+      <p class="text-base-300 mt-3 leading-relaxed">
         Open Security Labs es gratis y no emite títulos propios. Pero te da la <span
           class="text-base-50">base real</span
-        > para encarar las certificaciones que el mercado pide - sin estudiar de memoria.
+        > para encarar las certificaciones que el mercado pide, sin estudiar de memoria.
         Cada ruta apunta a una.
       </p>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {certifications.map((cert) => <CertCard cert={cert} />)}
-    </div>
+    <ul class="grid gap-x-10 sm:grid-cols-2">
+      {
+        certifications.map((cert) => (
+          <li class="border-base-700 border-t">
+            <a
+              href={`/certificaciones/${cert.slug}/`}
+              class="group flex items-center gap-4 py-3.5"
+            >
+              {cert.badgeImage ? (
+                <Image
+                  src={getCertBadge(cert.badgeImage)}
+                  alt=""
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-9 w-9 shrink-0 object-contain"
+                />
+              ) : (
+                <CredentialBadge
+                  icon={cert.icon}
+                  accent={cert.accent}
+                  size={36}
+                />
+              )}
+              <span class="min-w-0 flex-1">
+                <span class="text-base-50 block truncate text-sm font-medium">
+                  {cert.name}
+                </span>
+                <span class="text-base-400 block truncate text-xs">
+                  {cert.vendor} · {cert.level}
+                </span>
+              </span>
+              <span
+                class="text-base-500 group-hover:text-base-50 transition-[color,transform] group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
     <p class="text-base-500 mt-6 text-xs leading-relaxed">
       Open Security Labs no está afiliado a estas organizaciones; cada logo y
       marca pertenece a su dueño.
@@ -433,105 +373,65 @@ const discord = "https://discord.com/invite/z6cr5JF6bJ";
   <!-- ===================== PORTAFOLIO ===================== -->
   <section id="portafolio" class="scroll-mt-20 pt-24">
     <div class="mb-10 max-w-2xl">
-      <p class="section-label"><span>04</span> Portafolio</p>
-      <h2 class="text-3xl sm:text-4xl">Proyectos para portafolio</h2>
-      <p class="text-base-300 mt-4 text-base leading-relaxed">
+      <h2 class="text-3xl">Proyectos para portafolio</h2>
+      <p class="text-base-300 mt-3 leading-relaxed">
         Convertí lo que aprendés en evidencia concreta: repos, writeups,
         diagramas, tests y decisiones técnicas que alguien puede revisar.
       </p>
     </div>
 
-    <div class="grid gap-4 lg:grid-cols-[1fr_0.92fr] lg:items-start">
-      <div>
-        <div class="cells">
-          {
-            portfolioTeaser.map((project) => (
-              <a
-                href={`/portafolio/#${project.slug}`}
-                class="group flex gap-4 p-5"
-                style={`--accent: ${project.accent}`}
+    <ul>
+      {
+        portfolioTeaser.map((project) => (
+          <li class="border-base-700 border-t">
+            <a
+              href={`/portafolio/#${project.slug}`}
+              class="group grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline"
+            >
+              <span class="text-base-400 text-sm">{project.role}</span>
+              <span>
+                <span class="text-base-50 block font-medium">
+                  {project.title}
+                </span>
+                <span class="text-base-400 mt-1 block max-w-2xl text-sm leading-relaxed">
+                  {project.summary}
+                </span>
+              </span>
+              <span
+                class="text-base-500 group-hover:text-base-50 hidden transition-[color,transform] group-hover:translate-x-0.5 sm:block"
+                aria-hidden="true"
               >
-                <span
-                  class="border-base-700 mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border"
-                  style="color: var(--accent)"
-                >
-                  <Icon name={project.icon} size={19} strokeWidth={1.5} />
-                </span>
-                <span class="min-w-0">
-                  <span class="text-base-400 font-mono text-xs">
-                    {project.role}
-                  </span>
-                  <span class="text-base-50 mt-1 block font-medium">
-                    {project.title}
-                  </span>
-                  <span class="text-base-400 mt-1 line-clamp-2 block text-sm leading-relaxed">
-                    {project.summary}
-                  </span>
-                </span>
-              </a>
-            ))
-          }
-        </div>
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
 
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a href="/portafolio/" class="btn-primary">
-            Ver el roadmap completo <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="border-base-700 rounded-lg border p-6 sm:p-7">
-        <p class="rule-label">Roadmap completo</p>
-        <h3 class="mt-3 text-2xl">Que tu repo explique cómo pensás.</h3>
-        <p class="text-base-300 mt-3 max-w-xl leading-relaxed">
-          Briefs concretos para transformar labs en proyectos revisables: qué
-          construir, cómo documentarlo y qué evidencia dejar.
-        </p>
-
-        <dl
-          class="border-base-700 divide-base-700 mt-6 divide-y border-t font-mono text-xs"
-        >
-          <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-base-400">proyectos</dt>
-            <dd class="text-base-50">{portfolioProjects.length}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-base-400">evidencia</dt>
-            <dd class="text-base-50">repo + writeup</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-base-400">formato</dt>
-            <dd class="text-base-50">brief técnico</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
+    <p class="border-base-700 border-t pt-5 text-sm">
+      <a href="/portafolio/" class="link">
+        Ver los {portfolioProjects.length} proyectos →
+      </a>
+    </p>
   </section>
 
   <!-- ===================== PARA QUIÉN ===================== -->
   <section id="quien" class="scroll-mt-20 pt-24">
     <div class="mb-10 max-w-2xl">
-      <p class="section-label"><span>05</span> Para quién</p>
-      <h2 class="text-3xl sm:text-4xl">¿Para quién es?</h2>
-      <p class="text-base-300 mt-4 text-base leading-relaxed">
+      <h2 class="text-3xl">¿Para quién es?</h2>
+      <p class="text-base-300 mt-3 leading-relaxed">
         Para gente que prefiere entender el mecanismo antes que coleccionar
         herramientas.
       </p>
     </div>
 
-    <div class="cells sm:grid-cols-2">
+    <div class="grid gap-x-10 sm:grid-cols-2">
       {
         audience.map((a) => (
-          <div class="flex gap-4 p-6">
-            <span class="text-base-300 mt-0.5 inline-flex shrink-0">
-              <Icon name={a.icon} size={20} strokeWidth={1.5} />
-            </span>
-            <div>
-              <div class="text-base-50 mb-1.5 text-base font-medium">
-                {a.title}
-              </div>
-              <p class="text-base-400 text-sm leading-relaxed">{a.body}</p>
-            </div>
+          <div class="border-base-700 border-t pt-5 pb-7">
+            <p class="text-base-50 font-medium">{a.title}</p>
+            <p class="text-base-400 mt-1.5 text-sm leading-relaxed">{a.body}</p>
           </div>
         ))
       }
@@ -541,59 +441,51 @@ const discord = "https://discord.com/invite/z6cr5JF6bJ";
   <!-- ===================== AGRADECIMIENTOS ===================== -->
   <Agradecimientos />
 
-  <!-- ===================== COMUNIDAD / CTA ===================== -->
+  <!-- ===================== COMUNIDAD ===================== -->
   <section id="comunidad" class="scroll-mt-20 pt-24">
-    <div class="border-base-700 rounded-lg border p-7 sm:p-10">
-      <div class="grid items-center gap-8 lg:grid-cols-[auto_1fr_auto]">
-        <Image
-          src={vtAvatar}
-          alt="VT Security - mascota pingüino con capucha"
-          width={112}
-          height={112}
-          class="border-base-700 block h-28 w-28 shrink-0 rounded-lg border bg-black"
-        />
-        <div>
-          <p class="section-label"><span>07</span> Comunidad</p>
-          <h2 class="mb-3 text-2xl sm:text-3xl">
-            Seguí los labs en VT Security
-          </h2>
-          <p class="text-base-300 max-w-xl leading-relaxed">
-            Ciberseguridad, Linux y home labs explicados de verdad por Valentín
-            Torassa Colombero - Rosario, Argentina. Tutoriales prácticos de
-            programación, redes y seguridad. Se aprende haciendo, en abierto.
-          </p>
-        </div>
-        <div class="flex shrink-0 flex-col gap-2.5">
-          <a
-            href={discord}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary"
-          >
-            Unirme al Discord
-          </a>
-          <a
-            href={youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-ghost"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
-              ><path
-                d="M23.5 6.2a3 3 0 0 0-2.12-2.12C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.53A3 3 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3 3 0 0 0 2.12 2.12C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.12C24 15.93 24 12 24 12s0-3.93-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"
-              ></path></svg
-            >
-            Suscribirme
-          </a>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-ghost"
-          >
-            ★ Star en GitHub
-          </a>
-        </div>
+    <div
+      class="border-base-700 grid items-center gap-8 border-t pt-10 lg:grid-cols-[auto_1fr_auto]"
+    >
+      <Image
+        src={vtAvatar}
+        alt="VT Security - mascota pingüino con capucha"
+        width={80}
+        height={80}
+        class="block h-20 w-20 shrink-0 rounded-lg bg-black"
+      />
+      <div>
+        <h2 class="text-2xl">Seguí los labs en VT Security</h2>
+        <p class="text-base-300 mt-2 max-w-xl leading-relaxed">
+          Ciberseguridad, Linux y home labs explicados de verdad por Valentín
+          Torassa Colombero, desde Rosario, Argentina. Se aprende haciendo, en
+          abierto.
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-2.5">
+        <a
+          href={discord}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Unirme al Discord
+        </a>
+        <a
+          href={youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-ghost"
+        >
+          YouTube
+        </a>
+        <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-ghost"
+        >
+          GitHub
+        </a>
       </div>
     </div>
   </section>

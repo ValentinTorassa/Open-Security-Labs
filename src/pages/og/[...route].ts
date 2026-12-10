@@ -30,7 +30,7 @@ const route = await OGImageRoute({
     return {
       title: page.title,
       description: page.description,
-      logo: { path: "./public/vt-youtube.jpg", size: [72] },
+      logo: { path: "./src/assets/og-logo.png", size: [64] },
       bgGradient: [
         [0, 0, 0],
         [10, 10, 10],

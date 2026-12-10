@@ -161,62 +161,6 @@
 }
 
 @layer components {
-  /* Cuadrícula de fondo, apenas visible, detrás del hero. */
-  .bg-grid {
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--color-base-50) 5%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--color-base-50) 5%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 56px 56px;
-  }
-
-  /* Marco del hero: un rectángulo de líneas finas con una cruz en dos
-     esquinas, como las marcas de registro de un plano. */
-  .hero-frame {
-    position: relative;
-    border: 1px solid var(--line);
-    background: var(--color-base-950);
-  }
-
-  .hero-frame::before,
-  .hero-frame::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    width: 23px;
-    height: 23px;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--color-base-300), var(--color-base-300)) center /
-        100% 1px no-repeat,
-      linear-gradient(var(--color-base-300), var(--color-base-300)) center / 1px
-        100% no-repeat;
-  }
-
-  .hero-frame::before {
-    top: -12px;
-    left: -12px;
-  }
-
-  .hero-frame::after {
-    right: -12px;
-    bottom: -12px;
-  }
-
-  .hero-token {
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--color-base-300);
-    padding: 0.2rem 0.6rem;
-  }
-
   /* La terminal es siempre oscura, también en el tema claro. */
   .terminal-object {
     --color-base-950: #000000;
@@ -244,56 +188,6 @@
 
   .terminal-object__body {
     background: var(--color-base-900);
-  }
-
-  @media (max-width: 640px) {
-    .hero-frame {
-      border-right: 0;
-      border-left: 0;
-      margin-right: -1.25rem;
-      margin-left: -1.25rem;
-    }
-
-    .hero-frame::before,
-    .hero-frame::after {
-      display: none;
-    }
-  }
-
-  /* Celdas que comparten borde: una grilla con líneas de 1px entre los
-     items en vez de tarjetas sueltas. Los hijos directos son las celdas. */
-  .cells {
-    display: grid;
-    gap: 1px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--line);
-  }
-
-  .cells > * {
-    background: var(--color-base-950);
-    transition: background-color 0.15s ease;
-  }
-
-  .cells > a:hover {
-    background: var(--color-base-900);
-  }
-
-  /* Encabezado de sección: etiqueta mono chica arriba del título. */
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.9rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--color-base-400);
-  }
-
-  .section-label > span:first-child {
-    color: var(--color-base-50);
   }
 
   /* Texto monoespaciado con el prompt de terminal */
