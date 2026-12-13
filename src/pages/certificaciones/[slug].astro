@@ -8,6 +8,7 @@ import Icon from "../../components/Icon.astro";
 import CredentialBadge from "../../components/CredentialBadge.astro";
 import { getPath } from "../../data/paths";
 import { getCertBadge } from "../../data/cert-badges";
+import { SITE_URL } from "../../data/site";
 
 export const getStaticPaths = (async () => {
   const certs = await getCollection("certifications");
@@ -83,9 +84,48 @@ const domainsWithLabs = cert.domains.map((d) => ({
     .map((id) => labs.find((l) => l.id === id))
     .filter((l): l is NonNullable<typeof l> => Boolean(l)),
 }));
+
+const site = Astro.site ?? new URL(SITE_URL);
+const certUrl = new URL(`/certificaciones/${cert.slug}/`, site).href;
+// La credencial y las migas salen del JSON de la certificación; nada se
+// inventa. `recognizedBy` es el vendor que la emite.
+const certJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOccupationalCredential",
+    name: cert.name,
+    description: cert.summary,
+    url: certUrl,
+    credentialCategory: "certification",
+    recognizedBy: { "@type": "Organization", name: cert.vendor },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Certificaciones",
+        item: new URL("/certificaciones/", site).href,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: cert.name,
+        item: certUrl,
+      },
+    ],
+  },
+];
 ---
 
-<BaseLayout title={cert.name} description={cert.summary} width="default">
+<BaseLayout
+  title={cert.name}
+  description={cert.summary}
+  width="default"
+  jsonLd={certJsonLd}
+>
   <article class="py-12" style={`--accent: ${cert.accent}`}>
     <nav class="text-base-400 mb-6 font-mono text-xs" aria-label="Migas de pan">
       <a href="/certificaciones/" class="hover:text-base-50">certificaciones</a>
@@ -106,6 +146,7 @@ const domainsWithLabs = cert.domains.map((d) => ({
             <Image
               src={getCertBadge(cert.badgeImage)}
               alt=""
+              aria-hidden="true"
               width={112}
               height={112}
               decoding="async"

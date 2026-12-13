@@ -1,6 +1,10 @@
 // Datos globales del sitio, una sola fuente de verdad.
 export const REPO_URL = "https://github.com/ValentinTorassa/Open-Security-Labs";
 export const SITE_URL = "https://securitylabs.valentorassa.com";
+// <title> de la home: el nombre solo no dice qué es el sitio en un resultado
+// de búsqueda. El resto de las páginas va como "Página · Open Security Labs".
+export const HOME_TITLE =
+  "Open Security Labs · labs prácticos de Linux y ciberseguridad";
 // Última revisión manual del contenido de certificaciones (mostrado en /certificaciones).
 export const CERTS_LAST_REVIEW = "julio 2026";
 // Sitio personal y blog de VT Security, enlazados desde el footer y los labs.
