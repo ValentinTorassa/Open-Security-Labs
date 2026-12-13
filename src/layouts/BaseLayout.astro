@@ -16,7 +16,7 @@ interface Props {
   description?: string;
   /** Ancho del contenido principal. `wide` para landing, `prose` para labs. */
   width?: "default" | "wide" | "prose";
-  /** Imagen para compartir en redes (relativa al sitio). */
+  /** Imagen para compartir en redes (relativa al sitio), de 1200×630. */
   image?: string;
   /** Tipo Open Graph: `article` para contenido tipo lab. */
   ogType?: "website" | "article";
@@ -150,7 +150,9 @@ const extraJsonLdItems = Array.isArray(extraJsonLd)
     <meta property="og:locale" content="es_AR" />
     {!noindex && <meta property="og:url" content={canonical.href} />}
     <meta property="og:image" content={ogImage.href} />
-    <meta property="og:image:alt" content={description} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
