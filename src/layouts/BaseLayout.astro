@@ -9,7 +9,7 @@ import geistMonoLatinWoff2 from "@fontsource-variable/geist-mono/files/geist-mon
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CommandPalette from "../components/CommandPalette.astro";
-import { AUTHOR_JSONLD, SITE_URL } from "../data/site";
+import { AUTHOR_JSONLD, HOME_TITLE, SITE_URL } from "../data/site";
 
 interface Props {
   title: string;
@@ -40,7 +40,7 @@ const {
 } = Astro.props;
 
 const fullTitle =
-  title === "Open Security Labs" ? title : `${title} · Open Security Labs`;
+  title === "Open Security Labs" ? HOME_TITLE : `${title} · Open Security Labs`;
 
 const mainWidth =
   width === "wide"
