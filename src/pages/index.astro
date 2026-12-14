@@ -8,8 +8,9 @@ import Agradecimientos from "../components/Agradecimientos.astro";
 import { paths } from "../data/paths";
 import { portfolioProjects } from "../data/portfolio";
 import { getCertBadge } from "../data/cert-badges";
-import { REPO_URL } from "../data/site";
+import { REPO_URL, SITE_URL } from "../data/site";
 import { sortLabs } from "../data/labs";
+import { faqJsonLd, type FaqItem } from "../lib/faq";
 import vtAvatar from "../assets/community/vt-avatar.png";
 
 const certifications = (await getCollection("certifications"))
@@ -82,11 +83,47 @@ const audience = [
   },
 ];
 
+// Preguntas frecuentes. Los números salen de las colecciones, igual que en
+// el hero, para que no queden viejos cuando se suma un lab o una guía.
+const faq: FaqItem[] = [
+  {
+    question:
+      "¿Hay labs gratis en español para aprender Linux y ciberseguridad?",
+    answer: `Sí, Open Security Labs tiene labs prácticos, gratis y en español, de Linux, redes, backend, cloud y ciberseguridad. Son ${labs.length} labs en ${paths.length} rutas. Los hacés en tu propia máquina y no hace falta crear una cuenta.`,
+  },
+  {
+    question: "¿Qué necesito para hacer un lab?",
+    answer:
+      "Necesitás una terminal de Linux o WSL en tu propia máquina. Cada lab dice qué más pide antes de empezar. Algunos traen un entorno listo para correr con Podman, y Docker también sirve, salvo en el lab de systemd.",
+  },
+  {
+    question: "¿Open Security Labs da certificado?",
+    answer: `No, Open Security Labs es gratis y no emite títulos propios. Cada lab te deja algo concreto, como comandos, notas o un repo. Para las certificaciones que piden en los avisos hay ${certifications.length} guías en español con examen de práctica, entre ellas Security+, Network+ y Linux+.`,
+  },
+  {
+    question: "¿En qué se diferencia de Linux Journey?",
+    answer:
+      "Open Security Labs está inspirada en la idea de Linux Journey, pero enfocada en lo que más importa cuando trabajás con sistemas reales: Linux, redes, arquitectura backend, cloud, producción, DevSecOps, agentes de IA y ciberseguridad. Está escrita en español, con voseo, y cada lab termina con un reto y te pide dejar evidencia.",
+  },
+  {
+    question: "¿Guarda mis datos o me pide una cuenta?",
+    answer:
+      "No, el sitio no tiene backend, base de datos, login ni analytics. Tu progreso se guarda solo en tu navegador. Si querés llevarlo a otro equipo, exportás un token y lo pegás allá.",
+  },
+  {
+    question: "¿Quién hace Open Security Labs?",
+    answer:
+      "Lo hace VT Security, el espacio de Valentín Torassa Colombero, ingeniero de ciberseguridad y backend/cloud de Rosario, Argentina. El contenido y el código son open source, con licencia Apache-2.0, y podés sumar tu propio lab.",
+  },
+];
+const site = Astro.site ?? new URL(SITE_URL);
+const homeJsonLd = faqJsonLd(faq, new URL("/", site).href);
+
 const youtube = "https://www.youtube.com/@vtcibersecurity";
 const discord = "https://discord.com/invite/z6cr5JF6bJ";
 ---
 
-<BaseLayout title="Open Security Labs" width="wide">
+<BaseLayout title="Open Security Labs" width="wide" jsonLd={homeJsonLd}>
   <!-- ===================== HERO ===================== -->
   <section
     id="top"
@@ -433,6 +470,26 @@ const discord = "https://discord.com/invite/z6cr5JF6bJ";
           <div class="border-base-700 border-t pt-5 pb-7">
             <p class="text-base-50 font-medium">{a.title}</p>
             <p class="text-base-400 mt-1.5 text-sm leading-relaxed">{a.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
+  <section id="preguntas" class="scroll-mt-20 pt-24">
+    <div class="mb-10 max-w-2xl">
+      <h2 class="text-3xl">Preguntas frecuentes</h2>
+    </div>
+
+    <div class="grid gap-x-10 sm:grid-cols-2">
+      {
+        faq.map((item) => (
+          <div class="border-base-700 border-t pt-5 pb-7">
+            <h3 class="text-base-50 font-medium">{item.question}</h3>
+            <p class="text-base-400 mt-1.5 text-sm leading-relaxed">
+              {item.answer}
+            </p>
           </div>
         ))
       }

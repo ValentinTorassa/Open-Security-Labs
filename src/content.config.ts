@@ -191,6 +191,16 @@ const certifications = defineCollection({
           }),
       )
       .min(1),
+    // Preguntas frecuentes de la guía, opcionales. Se ven al final de la
+    // página y van al JSON-LD como FAQPage con el mismo texto.
+    faq: z
+      .array(
+        z.object({
+          question: z.string().min(1),
+          answer: z.string().min(1),
+        }),
+      )
+      .default([]),
   }),
 });
 
