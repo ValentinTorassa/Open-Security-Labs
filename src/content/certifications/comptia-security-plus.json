@@ -167,5 +167,11 @@
       "weight": 20,
       "labIds": []
     }
+  ],
+  "faq": [
+    {
+      "question": "¿Qué estudiar para CompTIA Security+ en español?",
+      "answer": "Para Security+ (SY0-701) se estudian cinco dominios: conceptos generales de seguridad (12%), amenazas, vulnerabilidades y mitigaciones (22%), arquitectura de seguridad (18%), operaciones de seguridad (28%) y gestión y supervisión del programa (20%). La guía de Open Security Labs está en español y enlaza labs para practicar amenazas, arquitectura y operaciones. También recomienda dos recursos gratuitos, el curso de Professor Messer en YouTube y el PDF oficial de objetivos de CompTIA, y tiene un examen de práctica de 10 preguntas con explicaciones."
+    }
   ]
 }
