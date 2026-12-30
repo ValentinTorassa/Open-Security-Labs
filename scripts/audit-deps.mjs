@@ -4,7 +4,7 @@
 // once a release without the advisory is in the lockfile: the script says when
 // one no longer matches anything. The http-cache-semantics exception
 // (GHSA-ch52-4w7c-c8xp) was dropped on 2026-10-13, once the lockfile moved to
-// the patched 4.3.0.
+// the patched 4.3.0, and the picomatch one (GHSA-fc5q-39xc-vjpf) on 2026-12-30.
 import { spawnSync } from "node:child_process";
 
 const result = spawnSync("npm", ["audit", "--audit-level=high", "--json"], {
@@ -34,17 +34,7 @@ if (
 const vulnerabilities = report.vulnerabilities;
 const severity = { info: 0, low: 1, moderate: 2, high: 3, critical: 4 };
 
-const accepted = new Map([
-  [
-    "GHSA-fc5q-39xc-vjpf",
-    {
-      package: "picomatch",
-      added: "2026-11-18",
-      reason:
-        "ReDoS with single-branch repeated extglobs, published 2026-11-17 with no fixed picomatch release (every version is affected). Here picomatch only matches globs from our own build config (astro, vite, tinyglobby, anymatch), never user input.",
-    },
-  ],
-]);
+const accepted = new Map([]);
 
 // The advisory IDs behind a finding, following the packages it inherits from.
 function advisories(name, seen = new Set()) {
